@@ -1,132 +1,88 @@
-fastlane_version '2.82.0'
-
 require './helpers/VLC.rb'
-require './helpers/version.rb'
 
-#### Release ####
+skip_docs
 
-desc 'Release a new version of VLC to the App Store'
+#### Screenshots ####
+
+desc 'Upload the App Store screenshots captured by take-screenshots.sh -r'
 desc ''
-desc 'This action requires the following parameters:'
-desc '- platform (iOS or tvOS)'
-desc ''
-desc 'This action does the following:'
-desc '- Ensure a clean git status'
-desc '- Clear derived data'
-desc '- Set the version, bump the build number and commit the change'
-desc '- Apply the privateConstants which include the credentials'
-desc '- Install cocoapods dependencies'
-desc '- Build and sign the app'
-desc '- Update the changelog from the NEWS file'
-desc '- Push the version bump'
-lane :release do |options|
-  platform = get_platform options
-  version = get_version options
-  ensure_git_status_clean
-  clear_derived_data
-  set_version_bump_build_and_commit(platform: platform, version: version)
-  git_apply_private_constants
-  cocoapods(repo_update: true)
-  gym(scheme: "VLC-#{platform}")
-  pilot(app_platform: platform == 'tvOS' ? 'appletvos' : 'ios')
-  update_changelog(platform: platform, version: version)
-  push_to_git_remote
-end
+desc 'Replaces only the screenshot sets of the uploaded display types'
+desc 'in the languages of the App Store version being prepared.'
+desc 'iPhone Duo only gets the outer display.'
+lane :upload_screenshots do |options|
+  require 'deliver'
+  source = File.expand_path(options[:path] || '../../build/screenshots')
+  staging = File.join(source, 'app-store')
+  api_key = authenticate_app_store_connect
+  version = Spaceship::ConnectAPI::App.find('org.videolan.vlc-ios').get_edit_app_store_version
+  UI.user_error!('No App Store version is being prepared') unless version
+  localizations = version.get_app_store_version_localizations
+  locales = localizations.map(&:locale)
 
-desc 'Check style and conventions'
-lane :lint do
-  rubocop
-  swiftlint(executable: 'Pods/SwiftLint/swiftlint', strict: true)
-end
+  FileUtils.rm_rf(staging)
+  skipped = []
+  display_types = {}
+  Dir.glob(File.join(source, '*', '*', 'light')).sort.each do |folder|
+    device = File.basename(File.dirname(folder, 2))
+    language = File.basename(File.dirname(folder))
+    locale = VLC.app_store_locales.fetch(language, language)
+    unless locales.include?(locale)
+      skipped |= [locale]
+      next
+    end
+    VLC.app_store_screenshots.each do |name|
+      file = File.join(folder, "#{name}.png")
+      next unless File.exist?(file)
+      display_type = Deliver::AppScreenshot.calculate_display_type(file)
+      UI.user_error!("No App Store display type for #{file}") unless display_type
+      sizes = VLC.app_store_screenshot_sizes[display_type]
+      next if sizes && !sizes.include?(FastImage.size(file))
+      FileUtils.mkdir_p(File.join(staging, locale))
+      FileUtils.cp(file, File.join(staging, locale, "#{device} #{name}.png"))
+      display_types[locale] = (display_types[locale] || []) | [display_type]
+    end
+  end
+  UI.user_error!("No screenshots for #{version.version_string} in #{source}") if display_types.empty?
 
-lane :ci do
-  lint
-  xcode_select '/Applications/Xcode.app'
-  # Ideally we have iOS 9 support here but this is not yet added
-  # https://discuss.circleci.com/t/please-add-simulators-for-ios-9-10-to-xcode-9-image/16530
-  xcodebuild(
-    workspace: 'VLC.xcworkspace',
-    scheme: 'VLC-iOS',
-    configuration: 'Debug',
-    clean: true,
-    build: true,
-    destination: 'platform=iOS Simulator,name=iPhone 6s,OS=10.3.1'
+  UI.important("Not on #{version.version_string}, skipped: #{skipped.join(', ')}") unless skipped.empty?
+  missing = locales - display_types.keys
+  UI.important("No screenshots for: #{missing.join(', ')}") unless missing.empty?
+  display_types.sort.each do |locale, types|
+    count = Dir.glob(File.join(staging, locale, '*.png')).count
+    UI.message("#{locale}: #{count} screenshots for #{types.join(', ')}")
+  end
+  sh('open', staging)
+  unless UI.confirm("Replace these screenshot sets of #{version.version_string} with the files in #{staging}?")
+    UI.user_error!('Nothing was uploaded')
+  end
+
+  localizations.each do |localization|
+    types = display_types[localization.locale]
+    next unless types
+    localization.get_app_screenshot_sets.each do |set|
+      set.delete! if types.include?(set.screenshot_display_type)
+    end
+  end
+
+  deliver(
+    api_key: api_key,
+    app_identifier: 'org.videolan.vlc-ios',
+    platform: 'ios',
+    screenshots_path: staging,
+    skip_binary_upload: true,
+    skip_metadata: true,
+    skip_app_version_update: true,
+    run_precheck_before_submit: false,
+    force: true
   )
-  xcodebuild(
-    workspace: 'VLC.xcworkspace',
-    scheme: 'VLC-tvOS',
-    configuration: 'Debug',
-    clean: true,
-    build: true,
-    destination: 'platform=tvOS Simulator,name=Apple TV,OS=12.2'
-  )
-  test
-end
-
-#### Tests ####
-
-desc 'Run Tests'
-lane :test do
-  cocoapods(repo_update: true)
-  scan(scheme: 'VLC-iOS-Tests')
-  scan(scheme: 'VLC-iOS-UITests')
 end
 
 #### Private ####
 
-desc 'Bump and commit app version and build number'
-private_lane :set_version_bump_build_and_commit do |options|
-  if options[:platform] == 'tvOS'
-    increment_build_number_in_plist(VLC.info_plist_path[:tvOS])
-    set_version_number_in_plist(VLC.info_plist_path[:tvOS], options[:version])
-  elsif options[:platform] == 'iOS'
-    increment_build_number_in_plist(VLC.info_plist_path[:iOS])
-    set_version_number_in_plist(VLC.info_plist_path[:iOS], options[:version])
-  end
-
-  commit_version_bump(message: 'Version Bump by fastlane', force: true)
-end
-
-desc 'Update changelog in iTunes Connect with the content from doc/NEWS.md'
-private_lane :update_changelog do |options|
-  platform = options[:platform]
-  version = options[:version]
-
-  regex = /## #{platform} \[#{version}\](.*?)^##/m
-  if (match = File.read('../doc/NEWS.md').match(regex))
-    changelog = match.captures
-    set_changelog(app_identifier: 'org.videolan.vlc-ios',
-                  username: '*',
-                  changelog: changelog.first.strip,
-                  team_name: 'VideoLAN',
-                  platform: platform == 'tvOS' ? 'appletvos' : 'ios')
-  else
-    puts("⚠️  Changelog not found for: #{platform} [#{version}]")
-    exit 1
-  end
-end
-
-desc 'Apply privateConstants patch including credentials'
-private_lane :git_apply_private_constants do
-  Dir.chdir('..') do
-    sh('xcrun git apply 0001-privateConstants.patch')
-  end
-end
-
-desc 'Return the platform received as parameter, or ask for it if missing'
-private_lane :get_platform do |options|
-  platform = options[:platform]
-  platform = prompt(text: 'Platform [iOS, tvOS]: ') if !platform || platform.empty?
-  if platform != 'iOS' && platform != 'tvOS'
-    puts("⚠️  Platform '#{platform}' not supported")
-    exit 1
-  end
-  platform
-end
-
-desc 'Return the version received as parameter, or ask for it if missing'
-private_lane :get_version do |options|
-  version = options[:version]
-  version = ask('Enter a new version number: ') if !version || version.empty?
-  version
+desc 'Authenticate with the App Store Connect API key from the keychain'
+private_lane :authenticate_app_store_connect do
+  credentials = IO.popen(['security', 'find-generic-password', '-s', 'vlc-ios-appstoreconnect', '-w'], err: File::NULL, &:read)
+  UI.user_error!('No App Store Connect API key in the keychain item vlc-ios-appstoreconnect') unless $?.success?
+  key = JSON.parse(credentials)
+  app_store_connect_api_key(key_id: key['key_id'], issuer_id: key['issuer_id'], key_content: key['key'])
 end

@@ -12,6 +12,9 @@
  *****************************************************************************/
 
 import Foundation
+import ImageIO
+import UIKit
+import UniformTypeIdentifiers
 import XCTest
 
 class Screenshot: XCTestCase {
@@ -24,7 +27,9 @@ class Screenshot: XCTestCase {
 
         var arguments = ["-kVLCHasActiveSubscription", "YES",
                          "-hasLaunchedBefore", "YES",
-                         "-darkMode", "2"]
+                         "-darkMode", "2",
+                         "-VLCPlayerDisplayControllerDisplayMode", "0",
+                         "-TabBarIndex", "0"]
         if let language = environment["VLC_SCREENSHOTS_LANGUAGE"], !language.isEmpty {
             arguments += ["-AppleLanguages", "(\(language))"]
         }
@@ -47,7 +52,10 @@ class Screenshot: XCTestCase {
     func test01VideoList() {
         tapTab(VLCAccessibilityIdentifier.video)
         _ = element(VLCAccessibilityIdentifier.mediaCell)
-        capture("01_video_list")
+        capture("01_video_list", storeShot: true)
+        guard !storeShotsOnly else {
+            return
+        }
 
         tapSelect()
         let cells = visibleCells(VLCAccessibilityIdentifier.mediaCell)
@@ -67,7 +75,10 @@ class Screenshot: XCTestCase {
     func test03AudioArtists() {
         openAudioCategory(VLCAccessibilityIdentifier.artists)
         let artistCount = visibleCells(VLCAccessibilityIdentifier.mediaCell).count
-        capture("05_audio_artists")
+        capture("05_audio_artists", storeShot: true)
+        guard !storeShotsOnly else {
+            return
+        }
 
         XCTAssertTrue(openArtistWithSeveralAlbums(count: artistCount), "No artist with more than one album")
         tapPagerTab(VLCAccessibilityIdentifier.albums)
@@ -89,7 +100,7 @@ class Screenshot: XCTestCase {
     func test05AudioTracks() {
         openAudioCategory(VLCAccessibilityIdentifier.songs)
         _ = firstVisibleCell(VLCAccessibilityIdentifier.mediaCell)
-        capture("10_audio_tracks")
+        capture("10_audio_tracks", storeShot: true)
     }
 
     func test06AudioGenres() {
@@ -105,17 +116,17 @@ class Screenshot: XCTestCase {
 
     func test07Browse() {
         tapTab(VLCAccessibilityIdentifier.localNetwork)
-        let favorite = element(VLCAccessibilityIdentifier.favorite)
+        XCTAssertTrue(app.cells.firstMatch.waitForExistence(timeout: 10.0), "Missing browse content")
         capture("13_browse")
 
-        favorite.tap()
+        tap(scrolledIntoView(VLCAccessibilityIdentifier.favorite))
         settle(3.0)
         capture("14_browse_directory")
     }
 
     func test08BrowseAddServer() {
         tapTab(VLCAccessibilityIdentifier.localNetwork)
-        tap(element(VLCAccessibilityIdentifier.addServer))
+        tap(scrolledIntoView(VLCAccessibilityIdentifier.addServer))
         capture("15_browse_add_server")
     }
 
@@ -172,13 +183,17 @@ class Screenshot: XCTestCase {
         XCUIDevice.shared.orientation = .landscapeLeft
         let moreOptions = app.descendants(matching: .any).matching(identifier: VLCAccessibilityIdentifier.moreOptions).firstMatch
         setVideoControls(visible: false, moreOptions)
-        capture("23_video_player")
+        appWindow().coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).doubleTap()
+        capture("23_video_player", settleTime: 2.5)
 
-        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)).doubleTap()
+        appWindow().coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)).doubleTap()
         capture("24_video_player_double_tap_seek", settleTime: 0.3)
 
         setVideoControls(visible: true, moreOptions)
-        capture("25_video_player_hud", settleTime: 0.5)
+        capture("25_video_player_hud", settleTime: 0.5, storeShot: true)
+        guard !storeShotsOnly else {
+            return
+        }
 
         tap(moreOptions)
         capture("26_video_player_options")
@@ -252,10 +267,17 @@ class Screenshot: XCTestCase {
 
     // MARK: - Helpers
 
-    private func capture(_ name: String, settleTime: TimeInterval = 1.0) {
-        settle(settleTime)
+    private var storeShotsOnly: Bool {
+        environment["VLC_SCREENSHOTS_STORE_SHOTS_ONLY"] == "yes"
+    }
 
-        let screenshot = XCUIScreen.main.screenshot()
+    private func capture(_ name: String, settleTime: TimeInterval = 1.0, storeShot: Bool = false) {
+        settle(settleTime)
+        guard storeShot || !storeShotsOnly else {
+            return
+        }
+
+        let screenshot = appScreenshot()
         let attachment = XCTAttachment(screenshot: screenshot)
         attachment.name = name
         attachment.lifetime = .keepAlways
@@ -267,10 +289,67 @@ class Screenshot: XCTestCase {
         let outputURL = URL(fileURLWithPath: outputPath, isDirectory: true)
         do {
             try FileManager.default.createDirectory(at: outputURL, withIntermediateDirectories: true)
-            try screenshot.pngRepresentation.write(to: outputURL.appendingPathComponent(name + ".png"))
+            try uprightPNGData(of: screenshot).write(to: outputURL.appendingPathComponent(name + ".png"))
         } catch {
             XCTFail("Failed to write \(name): \(error)")
         }
+    }
+
+    private func uprightPNGData(of screenshot: XCUIScreenshot) -> Data {
+        let image = screenshot.image
+        let windowSize = appWindow().frame.size
+        let canvasSize = CGSize(width: (windowSize.width * image.scale).rounded(),
+                                height: (windowSize.height * image.scale).rounded())
+        let imageSize = CGSize(width: (image.size.width * image.scale).rounded(),
+                               height: (image.size.height * image.scale).rounded())
+        if canvasSize.width < 1 || canvasSize.height < 1 || (image.imageOrientation == .up && imageSize == canvasSize) {
+            return screenshot.pngRepresentation
+        }
+
+        guard let colorSpace = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(data: nil, width: Int(canvasSize.width), height: Int(canvasSize.height),
+                                      bitsPerComponent: 8, bytesPerRow: 0, space: colorSpace,
+                                      bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else {
+            return screenshot.pngRepresentation
+        }
+        context.translateBy(x: 0, y: canvasSize.height)
+        context.scaleBy(x: 1, y: -1)
+        UIGraphicsPushContext(context)
+        let imageRect = CGRect(origin: .zero, size: imageSize)
+        let dx = canvasSize.width - imageSize.width
+        let dy = canvasSize.height - imageSize.height
+        for offset in [CGPoint(x: dx, y: dy), CGPoint(x: dx, y: 0), CGPoint(x: 0, y: dy), .zero] {
+            image.draw(in: imageRect.offsetBy(dx: offset.x, dy: offset.y))
+        }
+        UIGraphicsPopContext()
+
+        let data = NSMutableData()
+        guard let upright = context.makeImage(),
+              let destination = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil) else {
+            return screenshot.pngRepresentation
+        }
+        CGImageDestinationAddImage(destination, upright, nil)
+        return CGImageDestinationFinalize(destination) ? data as Data : screenshot.pngRepresentation
+    }
+
+    private func appScreenshot() -> XCUIScreenshot {
+        let screens = XCUIScreen.screens
+        guard screens.count > 1 else {
+            return XCUIScreen.main.screenshot()
+        }
+
+        let windowSize = appWindow().frame.size
+        let screenshots = screens.map { $0.screenshot() }
+        return screenshots.min { distance($0, windowSize) < distance($1, windowSize) } ?? XCUIScreen.main.screenshot()
+    }
+
+    private func distance(_ screenshot: XCUIScreenshot, _ windowSize: CGSize) -> CGFloat {
+        let size = screenshot.image.size
+        return abs(size.width - windowSize.width) + abs(size.height - windowSize.height)
+    }
+
+    private func appWindow() -> XCUIElement {
+        app.windows.allElementsBoundByIndex.first { !$0.frame.isEmpty } ?? app.windows.firstMatch
     }
 
     private func settle(_ seconds: TimeInterval) {
@@ -295,6 +374,14 @@ class Screenshot: XCTestCase {
         return element
     }
 
+    private func scrolledIntoView(_ identifier: String) -> XCUIElement {
+        let target = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+        for _ in 0..<5 where !(target.exists && target.isHittable) {
+            app.swipeUp()
+        }
+        return element(identifier)
+    }
+
     private func tap(_ element: XCUIElement) {
         wait(timeout: 5.0) { element.isHittable }
         element.tap()
@@ -303,7 +390,7 @@ class Screenshot: XCTestCase {
     private func visibleCells(_ identifier: String, limit: Int = Int.max) -> [XCUIElement] {
         let query = app.cells.matching(identifier: identifier)
         XCTAssertTrue(query.firstMatch.waitForExistence(timeout: 10.0), "Missing cell \(identifier)")
-        let windowFrame = app.windows.firstMatch.frame
+        let windowFrame = appWindow().frame
         let count = query.count
         var cells: [XCUIElement] = []
         var index = 0
@@ -382,7 +469,7 @@ class Screenshot: XCTestCase {
     }
 
     private func tapSelect() {
-        let selectButton = app.navigationBars.buttons.matching(identifier: VLCAccessibilityIdentifier.select).firstMatch
+        let selectButton = app.buttons.matching(identifier: VLCAccessibilityIdentifier.select).firstMatch
         if !selectButton.waitForExistence(timeout: 2.0) {
             tap(overflowMenuButton())
         }
@@ -390,6 +477,11 @@ class Screenshot: XCTestCase {
     }
 
     private func overflowMenuButton() -> XCUIElement {
+        let verticalBarOverflowButton = app.toolbars.buttons.matching(identifier: "BottomOverflowBarButtonItem").firstMatch
+        if verticalBarOverflowButton.exists {
+            return verticalBarOverflowButton
+        }
+
         let viewOptions = app.navigationBars.buttons.matching(identifier: VLCAccessibilityIdentifier.viewOptions).firstMatch
         XCTAssertTrue(viewOptions.waitForExistence(timeout: 10.0), "Missing view options")
         let anchor = viewOptions.frame
@@ -407,7 +499,7 @@ class Screenshot: XCTestCase {
     }
 
     private func appMenuButton() -> XCUIElement {
-        let button = app.navigationBars.buttons.matching(identifier: VLCAccessibilityIdentifier.settings).firstMatch
+        let button = app.buttons.matching(identifier: VLCAccessibilityIdentifier.settings).firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 10.0), "Missing app menu")
         return button
     }
@@ -432,7 +524,7 @@ class Screenshot: XCTestCase {
             return
         }
         if isVisible() != visible {
-            app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).tap()
+            appWindow().coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).tap()
         }
         let settled = wait(timeout: 3.0) { isVisible() == visible }
         if visible {

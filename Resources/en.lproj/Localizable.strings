@@ -1,6 +1,6 @@
-"STORE_DESCRIPTION" = "VLC is a free and open source cross-platform multimedia player.\nIt can play all your movies, shows and music in most formats directly without conversion.\nIt allows file synchronization with Dropbox, GDrive, OneDrive, Box, iCloud Drive, iTunes, direct downloads and through Wi-Fi sharing as well as streaming from SMB, FTP, SFTP, NFS, UPnP/DLNA media servers and the web.\nVLC offers support for advanced subtitles including full SSA compatibility, multi-track audio, playback speed control and rendering through Chromecast.\n\nVLC is completely free and open source.";
+"STORE_DESCRIPTION" = "VLC plays your movies, shows and music in any format, with no conversion needed.\n\nFree and open source. No ads, no tracking, no account required. Made by VideoLAN, a non-profit organization.\n\nPLAYS EVERYTHING\n• MKV, MP4, AVI, MOV, WebM, FLAC, and many more formats\n• Subtitles, including fully styled SSA/ASS\n• Multiple audio and subtitle tracks\n• Adjustable playback speed\n\nSTREAM FROM YOUR NETWORK\n• SMB, FTP, SFTP, NFS and WebDAV shares\n• UPnP/DLNA media servers\n• Web streams and URLs\n\nBRING IN YOUR FILES\n• Dropbox, Google Drive, OneDrive, Box, pCloud and iCloud Drive\n• Wi-Fi transfer from your computer's web browser\n• Finder on Mac or the Apple Devices app on Windows\n\nWATCH AND LISTEN ANYWHERE\n• Cast to Chromecast\n• Picture in Picture, CarPlay";
 
-"STORE_DESCRIPTION_TV" = "VLC is a free and open source cross-platform multimedia player.\nIt can play all your movies, shows and music in most formats directly without conversion.\nIt allows Remote Playback from your Mac or PC via a Web UI as well as streaming from SMB, FTP, SFTP, NFS, UPnP/DLNA media servers and the web.\nVLC offers support for advanced subtitles including full SSA compatibility, multi-track audio, and playback speed control.\n\nVLC is completely free and open source.\n\nArtwork is provided by TMDb, which is a community maintained movie database.";
+"STORE_DESCRIPTION_TV" = "VLC plays your movies, shows and music in any format, with no conversion needed.\n\nFree and open source. No ads, no tracking, no account required. Made by VideoLAN, a non-profit organization.\n\nPLAYS EVERYTHING\n• MKV, MP4, AVI, MOV, WebM, FLAC, and many more formats\n• Subtitles, including fully styled SSA/ASS\n• Multiple audio and subtitle tracks\n• Adjustable playback speed\n\nSTREAM FROM YOUR NETWORK\n• SMB, FTP, SFTP, NFS and WebDAV shares\n• UPnP/DLNA media servers\n• Web streams and URLs\n\nBRING IN YOUR FILES\n• Wi-Fi transfer from your computer's web browser";
 
 "CHOOSE_TITLE" = "Choose Title";
 "CHOOSE_CHAPTER" = "Choose Chapter";
@@ -11,7 +11,7 @@
 "SUBTITLES" = "Subtitles";
 "LANGUAGE" = "Language";
 "MEDIA_INFO" = "Media Information";
-"VIDEO_DIMENSIONS" = "Video dimensions";
+"VIDEO_DIMENSIONS" = "Video Dimensions";
 "FORMAT_VIDEO_DIMENSIONS" = "%ix%i pixels";
 "VIDEO_CODEC" = "Video Codec";
 "RESOLUTION_CLASS_8K" = "8K";
@@ -20,8 +20,8 @@
 "RESOLUTION_CLASS_SD" = "SD";
 "FORMAT_AUDIO_TRACKS" = "%i audio tracks";
 "ONE_AUDIO_TRACK" = "One audio track";
-"FORMAT_SPU_TRACKS" = "%i subtitles tracks";
-"ONE_SPU_TRACK" = "One subtitles track";
+"FORMAT_SPU_TRACKS" = "%i subtitle tracks";
+"ONE_SPU_TRACK" = "One subtitle track";
 "TRACKS" = "%i Tracks";
 "TRACK" = "%i Track";
 "TRACKS_DURATION" = "%u tracks, duration: %@";
@@ -29,7 +29,7 @@
 "NB_ALBUMS_FORMAT" = "%i Albums";
 
 "PLAYING_EXTERNALLY_TITLE" = "TV Connected";
-"PLAYING_EXTERNALLY_DESC" = "This video is playing on the TV";
+"PLAYING_EXTERNALLY_DESC" = "This video is playing on the TV.";
 "PLAYING_EXTERNALLY_ADDITION" = "\n Now playing on:"; /* \n should stay in every translation */
 
 "VFILTER_HUE" = "Hue";
@@ -39,7 +39,7 @@
 "VFILTER_GAMMA" = "Gamma";
 
 "PREAMP" = "Preamp";
-"SNAP_BANDS" = "Snap bands";
+"SNAP_BANDS" = "Snap Bands";
 "EQUALIZER_SAVE_PROFILE" = "Save as Profile…";
 "EQUALIZER_APPLY_PROFILE" = "Apply";
 "EQUALIZER_MOVE_UP" = "Move Up";
@@ -49,25 +49,25 @@
 "PLEASE_WAIT" = "Please wait";
 "AR_CHANGED" = "Aspect Ratio: %@";
 "DEFAULT" = "Default";
-"FILL_TO_SCREEN" = "Crop to fill screen";
-"PLAYBACK_SPEED" = "Playback speed";
+"FILL_TO_SCREEN" = "Crop to Fill Screen";
+"PLAYBACK_SPEED" = "Playback Speed";
 "PLAYBACK_SPEED_FORMAT" = "%@×";
-"SPU_DELAY" = "Subtitles delay";
-"AUDIO_DELAY" = "Audio delay";
-"PLAYBACK_SPEED_THIS_VIDEO" = "This video";
-"PLAYBACK_SPEED_ALL_VIDEOS" = "All videos";
-"PLAYBACK_SPEED_THIS_TRACK" = "This track";
-"PLAYBACK_SPEED_ALL_TRACKS" = "All tracks";
+"SPU_DELAY" = "Subtitle Delay";
+"AUDIO_DELAY" = "Audio Delay";
+"PLAYBACK_SPEED_THIS_VIDEO" = "This Video";
+"PLAYBACK_SPEED_ALL_VIDEOS" = "All Videos";
+"PLAYBACK_SPEED_THIS_TRACK" = "This Track";
+"PLAYBACK_SPEED_ALL_TRACKS" = "All Tracks";
 "DELAY_MS_FORMAT" = "%@ ms";
-"SYNC_VOICE_HEARD" = "Voice heard";
-"SYNC_TEXT_SEEN" = "Text seen";
-"SYNC_SOUND_HEARD" = "Sound heard";
-"SYNC_SCENE_SEEN" = "Scene seen";
-"SYNC_MARK_HINT" = "Double-tap at the moment it happens";
+"SYNC_VOICE_HEARD" = "Voice Heard";
+"SYNC_TEXT_SEEN" = "Text Seen";
+"SYNC_SOUND_HEARD" = "Sound Heard";
+"SYNC_SCENE_SEEN" = "Scene Seen";
+"SYNC_MARK_HINT" = "Double-tap at the moment it happens.";
 "BUTTON_SLEEP_TIMER" = "Sleep Timer";
 "SLEEP_TIMER_STOP_AFTER_THIS_VIDEO" = "Stop After This Video";
 "SLEEP_TIMER_STOP_AFTER_THIS_TRACK" = "Stop After This Track";
-"CONTINUE_PLAYBACK" = "Continue playback?";
+"CONTINUE_PLAYBACK" = "Continue Playback?";
 "CONTINUE_PLAYBACK_LONG" = "Would you like to continue playback of \"%@\" where you left off?";
 
 "BUTTON_BACK" = "Back";
@@ -84,10 +84,10 @@
 "BUTTON_COPY" = "Copy";
 "BUTTON_OK" = "OK";
 "BUTTON_DISMISS" = "Dismiss";
-"BUTTON_CONTACT" = "Contact us";
+"BUTTON_CONTACT" = "Contact Us";
 "BUTTON_CONNECT" = "Connect";
 "BUTTON_LEARN_MORE" = "Learn More";
-"BUTTON_LOGOUT" = "Logout";
+"BUTTON_LOGOUT" = "Log Out";
 "BUTTON_CONTINUE" = "Continue";
 "BUTTON_DEACTIVATE" = "Deactivate";
 "BUTTON_RESET" = "Reset";
@@ -96,7 +96,7 @@
 "PRIVATE_PLAYBACK_TOGGLE" = "Private Playback";
 
 "BUTTON_RENDERER" = "Casting devices";
-"BUTTON_RENDERER_HINT" = "Show a menu of available casting devices";
+"BUTTON_RENDERER_HINT" = "Shows a menu of available casting devices.";
 
 
 "FAVORITES" = "Favorites";
@@ -114,7 +114,7 @@
 "HTTP_UPLOAD_SERVER_OFF" = "Inactive Server";
 "HTTP_UPLOAD_NO_CONNECTIVITY" = "No active Wi-Fi connection";
 "OPEN_STREAM_OR_DOWNLOAD" = "Would you like to download or play this URL?";
-"ALWAYS_STREAM_URL" = "Always play URLs";
+"ALWAYS_STREAM_URL" = "Always Play URLs";
 "SHARED_VLC_IOS_LIBRARY" = "Shared VLC Library";
 "SMB_CIFS_FILE_SERVERS" = "File Servers (SMB)";
 "http://myserver.com/file.mkv" = "http://myserver.com/file.mkv";
@@ -132,28 +132,31 @@
 
 "TRANSFERS" = "Transfers";
 "TRANSFERS_IN_PROGRESS" = "In progress";
-"TRANSFER_FAILED" = "Transfer failed";
+"TRANSFER_FAILED" = "Transfer Failed";
 "TRANSFERS_COUNT_FORMAT" = "%lu transfers";
+"SHOW_TRANSFERS" = "Show Transfers";
+"TRANSFER_BANNER_DONT_SHOW_AGAIN" = "Don't Show Again";
+"TRANSFER_BANNER_SHOW" = "Show Status Banner";
 "DOWNLOADS_SECTION_COMPLETED" = "Completed";
 "DOWNLOAD_FILE_UNAVAILABLE" = "This file is no longer available. It may have been moved, renamed or deleted.";
-"ERROR_NUMBER" = "Error %i occured";
+"ERROR_NUMBER" = "Error %i occurred";
 "DOWNLOAD_FAILED" = "Download failed";
-"FILE_NOT_SUPPORTED" = "File format not supported";
+"FILE_NOT_SUPPORTED" = "File Format Not Supported";
 "FILE_NOT_SUPPORTED_LONG" = "The file format used by %@ is not supported by this version of VLC.";
-"SCHEME_NOT_SUPPORTED" = "Address scheme not supported";
+"SCHEME_NOT_SUPPORTED" = "Address Scheme Not Supported";
 "SCHEME_NOT_SUPPORTED_LONG" = "The address scheme (%@) is not supported. Please use an address starting with HTTP, HTTPS or FTP.";
 "RENAME_MEDIA_TO" = "Enter new name for %@";
 "MEDIA_PLACEHOLDER" = "Media title";
 
 
 "SHARING_ACTION_SHEET_TITLE_CHOOSE_FILE" = "Choose a file to open:";
-"SHARING_ACTIVITY_OPEN_IN_TITLE" = "Open In...";
+"SHARING_ACTIVITY_OPEN_IN_TITLE" = "Open In…";
 "SHARING_ERROR_NO_FILES" = "Could not find any files to share";
 "SHARING_ERROR_NO_APPLICATIONS" = "Could not find any applications to open this type of file";
-"SHARING_SUCCESS_CAMERA_ROLL" = "File was successfully saved to the Camera Roll";
+"SHARING_SUCCESS_CAMERA_ROLL" = "File was successfully saved to Photos";
 
 "RADIO" = "Radio";
-"RADIOVC_DETAILTEXT" = "Listen to radio stations from around the world";
+"RADIOVC_DETAILTEXT" = "Listen to radio stations from around the world.";
 "COUNTRIES" = "Countries";
 "ALL_COUNTRIES" = "All Countries";
 "SEE_ALL" = "See All";
@@ -169,73 +172,74 @@
 "RADIO_ALARM_FAILED" = "The alarm could not be set. Please try again.";
 "BUTTON_RETRY" = "Retry";
 "BITRATE_FORMAT" = "%li kb/s";
-"HEADER_TITLE_RENDERER" = "Select a casting device";
+"HEADER_TITLE_RENDERER" = "Select a Casting Device";
 
 "ONAIR" = "On Air";
 "ONAIR_ZERO_TITLE" = "Everything you follow, in one place";
 "ONAIR_ZERO_SUBTITLE" = "Start with any of the three. Your favorites stay on this device.";
+"ONAIR_ZERO_SUBTITLE_TWO" = "Start with either one. Your favorites stay on this device.";
 "ONAIR_CONTINUE" = "Continue";
 "ONAIR_CONTINUE_PAUSED" = "Paused %@";
 "ONAIR_ADD" = "Add";
-"ONAIR_FIND_STATION" = "Find a station";
+"ONAIR_FIND_STATION" = "Find a Station";
 "ONAIR_PODCASTS" = "Podcasts";
 "ONAIR_PODCASTS_EMPTY_BODY" = "Paste an RSS feed, or browse the directory.";
 "ONAIR_PODCASTS_ZERO_BODY" = "Browse the directory, or bring your own feed.";
 "ONAIR_PASTE_RSS" = "Paste RSS";
 "ONAIR_TV" = "TV";
 "ONAIR_TV_EMPTY_BODY" = "Public channels, or your own M3U.";
-"ONAIR_OPEN_DIRECTORY" = "Open directory";
+"ONAIR_OPEN_DIRECTORY" = "Open Directory";
 "ONAIR_ADD_M3U" = "Add M3U";
 
 "BROWSE" = "Browse";
 "BROWSE_SECTION_OPEN" = "Open…";
 "BROWSE_PHOTOS" = "Photos";
 "BROWSE_CLOUD" = "Cloud";
-"BROWSE_NETWORK_STREAM" = "Network stream";
-"BROWSE_WIFI_SHARING" = "Wi-Fi sharing";
-"BROWSE_ADD_SERVER" = "Add server";
+"BROWSE_NETWORK_STREAM" = "Network Stream";
+"BROWSE_WIFI_SHARING" = "Wi-Fi Sharing";
+"BROWSE_ADD_SERVER" = "Add Server";
 "LOCAL_NETWORK" = "Local Network";
 "CONNECT_TO_SERVER" = "Connect to Server";
 "USER_LABEL" = "User";
 "PASSWORD_LABEL" = "Password";
 "DISABLE_LABEL" = "Disable";
-"BUTTON_ANONYMOUS_LOGIN" = "Anonymous Login";
+"BUTTON_ANONYMOUS_LOGIN" = "Log In Anonymously";
 
 "LOCAL_SERVER_REFRESH" = "Refresh";
 "LOCAL_SERVER_LAST_UPDATE" = "Last Updated on %@";
-"LOCAL_SERVER_CONNECTION_FAILED_TITLE" = "Connection to server failed";
-"LOCAL_SERVER_CONNECTION_FAILED_MESSAGE" = "Please check your server address and credentials";
+"LOCAL_SERVER_CONNECTION_FAILED_TITLE" = "Connection to Server Failed";
+"LOCAL_SERVER_CONNECTION_FAILED_MESSAGE" = "Please check your server address and credentials.";
 
-"FILES_APP_CELL_TITLE" = "Local files";
+"FILES_APP_CELL_TITLE" = "Local Files";
 
-"PHOTO_LIBRARY_IMPORT_FAILED" = "Import failed";
+"PHOTO_LIBRARY_IMPORT_FAILED" = "Import Failed";
 "PHOTO_LIBRARY_IMPORT_FAILED_MESSAGE" = "VLC could not import %d of the selected videos from your photo library.";
 
 "CLOUD_SERVICES" = "Cloud Services";
-"LOGIN" = "Login";
+"LOGIN" = "Log In";
 "LOGGED_IN" = "Logged in";
 
 "DROPBOX_DOWNLOAD" = "Download file?";
 "DROPBOX_DL_LONG" = "Would you like to download \"%@\" to your %@?";
-"DROPBOX_LOGIN" = "Login";
+"DROPBOX_LOGIN" = "Log In";
 
 "GDRIVE_ERROR_FETCHING_FILES" = "Error while fetching files";
 "GDRIVE_DOWNLOAD_SUCCESSFUL" = "Your file has been successfully downloaded";
-"GDRIVE_DOWNLOAD_SUCCESSFUL_TITLE" = "SUCCESS";
-"GDRIVE_ERROR_DOWNLOADING_FILE" = "An error occured while downloading";
-"GDRIVE_ERROR_DOWNLOADING_FILE_TITLE" = "ERROR";
+"GDRIVE_DOWNLOAD_SUCCESSFUL_TITLE" = "Success";
+"GDRIVE_ERROR_DOWNLOADING_FILE" = "An error occurred while downloading.";
+"GDRIVE_ERROR_DOWNLOADING_FILE_TITLE" = "Error";
 "GDRIVE_MY_DRIVE" = "My Drive";
 "GDRIVE_SHARED_WITH_ME" = "Shared with me";
 
-"ONEDRIVE_MEDIA_WITHOUT_URL" = "The selected Media doesn't have a playable url";
+"ONEDRIVE_MEDIA_WITHOUT_URL" = "The selected media doesn't have a playable URL.";
 
-"DISK_FULL" = "Storage limit reached";
+"DISK_FULL" = "Storage Limit Reached";
 "DISK_FULL_FORMAT" = "%@ cannot be stored on your %@, because you don't have enough free space left.";
 
 "NUM_OF_FILES" = "%i files";
 "ONE_FILE" = "1 file";
 "NO_FILES" = "No supported files";
-"DOWNLOADING" = "Downloading...";
+"DOWNLOADING" = "Downloading…";
 "REMAINING_TIME" = "Remaining time: %@";
 "BIOMETRIC_UNLOCK" = "Unlock Media Library\nCancel to enter Passcode";
 
@@ -250,12 +254,13 @@
 "4-Digit Numeric Code" = "4-Digit Numeric Code"; /* Passcode 4 digit numeric code */
 "6-Digit Numeric Code" = "6-Digit Numeric Code"; /* Passcode 6 digit numeric code */
 
-"Settings" = "Settings"; // plain text key to keep compatibility with InAppSettingsKit's upstream
+/* plain text key to keep compatibility with InAppSettingsKit's upstream */
+"Settings" = "Settings";
 "ON" = "On";
 "OFF" = "Off";
 
 "EMPTY_LIBRARY" = "Empty Media Library";
-"EMPTY_LIBRARY_LONG" = "For playback, you can stream media from a server on your local network, from the cloud or synchronize media to your device using the \"Files\" tab in Finder or iTunes, Wi-Fi Upload or cloud services.";
+"EMPTY_LIBRARY_LONG" = "To play media, stream it from a server on your local network or from the cloud, or copy it to your device with Finder on a Mac, Apple Devices on Windows, Wi-Fi Sharing or a cloud service.";
 
 "EMPTY_NO_PLAYLISTS" = "Playlists";
 "EMPTY_NO_PLAYLISTS_DESCRIPTION" = "To create playlists, enter Edit mode in the Video or Audio content tabs and select your favorite media.\nYou can also synchronize existing playlists from your other devices or the internet.";
@@ -267,7 +272,7 @@
 "EMPTY_HISTORY_DESCRIPTION" = "No media yet.";
 
 "EMPTY_MEDIA_LIST" = "Empty Media List";
-"EMPTY_MEDIA_LIST_DESCRIPTION" = "The media list is empty therefore the playback could not start";
+"EMPTY_MEDIA_LIST_DESCRIPTION" = "The media list is empty, so playback could not start.";
 
 "PLAYBACK_SCRUB_HELP" = "Slide your finger up to adjust the scrubbing rate.";
 "PLAYBACK_SCRUB_HIGH" = "High-Speed Scrubbing";
@@ -281,27 +286,26 @@
 "PLAYBACK_LIVE_STREAM" = "LIVE";
 "VIDEO_FILTER" = "Video Filters";
 "VIDEO_FILTER_RESET_BUTTON" = "Reset Video Filters";
-"VIDEO_ASPECT_RATIO_BUTTON" = "Video aspect ratio";
-"BWD_BUTTON" = "Jump Backwards";
-"FWD_BUTTON" = "Jump Forwards";
+"BWD_BUTTON" = "Jump Backward";
+"FWD_BUTTON" = "Jump Forward";
 "PLAY_BUTTON" = "Play";
 "NEXT_BUTTON" = "Next";
 "PREV_BUTTON" = "Previous";
-"PLAY_ALL_BUTTON" = "Play all";
-"PLAY_ALL_HINT" = "Play all the medias in the collection";
+"PLAY_ALL_BUTTON" = "Play All";
+"PLAY_ALL_HINT" = "Plays all media in the collection.";
 
 "RESET_VIDEO_FILTERS" = "Do you want to reset the video filters?";
 "RESET_PLAYBACK_SPEED" = "Do you want to reset the playback speed?";
 "RESET_EQUALIZER" = "Do you want to reset the equalizer's settings?";
 "RESET_SLEEP_TIMER" = "Do you want to reset the sleep timer?";
 
-"CUSTOM_EQUALIZER_PROFILES" = "Custom profiles";
+"CUSTOM_EQUALIZER_PROFILES" = "Custom Profiles";
 "DEFAULT_PROFILE_NAME" = "Custom profile";
-"CUSTOM_EQUALIZER_ALERT_TITLE" = "Save new profile";
+"CUSTOM_EQUALIZER_ALERT_TITLE" = "Save New Profile";
 "CUSTOM_EQUALIZER_ALERT_MESSAGE" = "Do you want to save a new profile with the selected values?";
 "CUSTOM_EQUALIZER_PROFILE_PLACEHOLDER" = "Profile title";
-"RENAME_CUSTOM_PROFILE_TITLE" = "Rename the profile";
-"DELETE_CUSTOM_PROFILE_TITLE" = "Delete the profile";
+"RENAME_CUSTOM_PROFILE_TITLE" = "Rename Profile";
+"DELETE_CUSTOM_PROFILE_TITLE" = "Delete Profile";
 "DELETE_CUSTOM_PROFILE_MESSAGE" = "Do you want to delete the selected profile?";
 
 "VERSION_FORMAT" = "Version: %@";
@@ -310,19 +314,22 @@
 "NEW" = "NEW";
 
 "VO_VIDEOPLAYER_TITLE" = "Video Player";
-"VO_VIDEOPLAYER_DOUBLETAP" = "Double tap to show or hide playback controls";
+"VO_VIDEOPLAYER_DOUBLETAP" = "Shows or hides the playback controls.";
 
-"FIRST_STEPS_ITUNES" = "File Sync";
-"FIRST_STEPS_ITUNES_TITLE" = "Sync With Your Computer";
-"FIRST_STEPS_ITUNES_DETAILS" = "Connect your %@ to use the Finder or iTunes. In the Finder, select the \"Files\" tab and choose VLC to transfer files.";
 "FIRST_STEPS_WIFI_TITLE" = "Share via Wi-Fi";
 "FIRST_STEPS_WIFI_DETAILS" = "Enter the generated URL in your favorite web browser while connected to the same network as your %@.";
 "FIRST_STEPS_CLOUDS" = "Clouds";
 "FIRST_STEPS_CLOUD_TITLE" = "Cloud";
 "FIRST_STEPS_CLOUD_DETAILS" = "Upload your media to a cloud service like Google Drive or Dropbox to remotely download or stream them.";
+"FIRST_STEPS_PHOTOS" = "Photos";
+"FIRST_STEPS_PHOTOS_TITLE" = "Import from Photos";
+"FIRST_STEPS_PHOTOS_DETAILS" = "Tap Photos in the Browse tab to pick videos from your Photos library and copy them into VLC.";
+"FIRST_STEPS_EXTERNAL_FOLDER" = "External Folders";
+"FIRST_STEPS_EXTERNAL_FOLDER_TITLE" = "Add a Folder to Your Library";
+"FIRST_STEPS_EXTERNAL_FOLDER_DETAILS" = "Tap the Add External Folder button in the Video or Audio tab to add a folder from the Files app without copying its media.";
 
-"PLEX_CHECK_ACCOUNT" = "Check your Plex account in settings";
-"PLEX_ERROR_ACCOUNT" = "Plex login Error";
+"PLEX_CHECK_ACCOUNT" = "Check your Plex account in settings.";
+"PLEX_ERROR_ACCOUNT" = "Plex Login Error";
 
 "UNAUTHORIZED" = "Unauthorized";
 
@@ -349,8 +356,6 @@
 "WEBINTF_AUTH_WRONG_PASSCODE" = "Wrong passcode.<br>Remaining attempts: ";
 "WEBINTF_AUTH_BANNED" = "You entered too many wrong passcodes.<br>Please restart VLC and try again.";
 
-"DURATION" = "Duration";
-"TITLE" = "Title";
 "ROTATE_BUTTON" = "Rotate"; /* Accessibility label for rotate button on the player */
 "ROTATE_BUTTON_HINT" = "Toggles the video player between landscape and portrait mode."; /* Accessibility hint for rotate button on the player */
 
@@ -359,25 +364,22 @@
 "HTTP_SERVER_OFF" = "Enable Remote Playback";
 "HTTP_UPLOAD_QR_CODE" = "QR code for the server address";
 "CACHED_MEDIA" = "Cached Media";
-"CACHED_MEDIA_LONG" = "Media shown here is stored locally on your Apple TV. Note that contents can be removed by the operating system without prior notice anytime when VLC is not running in case your device runs out of storage.";
-"DOWNLOAD_SUBS_FROM_OSO" = "Download Subtitles...";
-"FOUND_SUBS" = "Found subtitles";
+"CACHED_MEDIA_LONG" = "Media shown here is stored locally on your Apple TV. The system may remove it without notice while VLC is not running if your Apple TV runs low on storage.";
+"DOWNLOAD_SUBS_FROM_OSO" = "Download Subtitles…";
+"FOUND_SUBS" = "Found Subtitles";
 "NO_SUB_FOUND_OSO" = "No subtitles were found for your media item \"%@\".";
 "LOAD_EXTERNAL" = "Load External";
 
 "REPEAT_MODE" = "Repeat";
 "SHUFFLE" = "Shuffle";
-"SHUFFLE_DISABLED" = "Shuffle off";
+"SHUFFLE_DISABLED" = "Shuffle Off";
 
 "NETWORK_STREAM_PLACEHOLDER" = "Stream title";
 "NETWORK_STREAM_URL_PLACEHOLDER" = "Stream address";
-"RESET_NETWORK_STREAM_LIST_TITLE" = "Reset list";
+"RESET_NETWORK_STREAM_LIST_TITLE" = "Reset List";
 "RESET_NETWORK_STREAM_LIST_TEXT" = "Permanently reset the list of recently played network streams.";
 
 // MARK: - Local Network Service Names
-"UPNP_LONG" = "Universal Plug'n'Play (UPnP)";
-"UPNP_SHORT" = "UPnP";
-
 "PLEX_LONG" = "Plex Media Server (via Bonjour)";
 "PLEX_SHORT" = "Plex";
 
@@ -389,25 +391,24 @@
 "NFS_SHORT" = "NFS";
 "SHARED_VLC_IOS_LIBRARY_SHORT" = "VLC";
 
-"BONJOUR_FILE_SERVERS" = "BONJOUR File Server";
+"BONJOUR_FILE_SERVERS" = "Bonjour File Server";
 "DSM_WORKGROUP" = "Workgroup";
 
 "URL_NOT_SUPPORTED" = "The URL can't be opened";
 
 // Insert %@ where play-pause-glyph should be placed
-"DELETE_ITEM_HINT" = "Press %@ to Delete"; /* Insert %@ where play-pause-glyph should be placed */
-"DELETE_MESSAGE" = "Confirm the deletion of the selection";
-"DELETE_MESSAGE_PLAYLIST" = "Are you sure to delete the selected playlist?\nAssociated media files won't be deleted.";
-"DELETE_MESSAGE_PLAYLISTS" = "Are you sure to delete the selected playlists?\nAssociated media files won't be deleted.";
-"DELETE_MESSAGE_PLAYLIST_CONTENT" = "Are you sure to remove the selected media from the playlist?\nThey won't be deleted from the disk.";
-"DELETE_MESSAGE_FOLDER" = "Are you sure to delete the selection?\nEvery media file inside the selected folders will be deleted from the disk, too.";
-"DELETE_MESSAGE_EXTERNAL_FOLDER" = "Are you sure to delete the selection?\nThe selected folders and everything inside them will be deleted from the disk. Drives are only removed from the library.";
-"DELETE_MESSAGE_HISTORY" = "Are you sure to remove the selected media from the history?\nThey won't be deleted from the disk, but their playback progress will be lost.";
+"DELETE_ITEM_HINT" = "Press %@ to delete"; /* Insert %@ where play-pause-glyph should be placed */
+"DELETE_MESSAGE" = "Confirm the deletion of the selection.";
+"DELETE_MESSAGE_PLAYLIST" = "Are you sure you want to delete the selected playlist?\nAssociated media files won't be deleted.";
+"DELETE_MESSAGE_PLAYLISTS" = "Are you sure you want to delete the selected playlists?\nAssociated media files won't be deleted.";
+"DELETE_MESSAGE_PLAYLIST_CONTENT" = "Are you sure you want to remove the selected media from the playlist?\nThey won't be deleted from the disk.";
+"DELETE_MESSAGE_FOLDER" = "Are you sure you want to delete the selection?\nEvery media file inside the selected folders will be deleted from the disk, too.";
+"DELETE_MESSAGE_EXTERNAL_FOLDER" = "Are you sure you want to delete the selection?\nThe selected folders and everything inside them will be deleted from the disk. Drives are only removed from the library.";
+"DELETE_MESSAGE_HISTORY" = "Are you sure you want to remove the selected media from the history?\nThey won't be deleted from the disk, but their playback progress will be lost.";
 
 // MARK: - Drag and Drop
 
 "PROTOCOL_NOT_SELECTED" = "Protocol not selected";
-"Settings" = "Settings";
 "SETTINGS_ABOUT" = "About VLC";
 "SETTINGS_DOCUMENTATION" = "Documentation";
 "SETTINGS_DONATE" = "Donate to VideoLAN";
@@ -415,8 +416,8 @@
 
 "ERROR" = "Error";
 "SORT" = "Sort";
-"SORT_BY" = "Sort by";
-"SORT_NOTIFICATION" = "Using the same option in a row reverses the sorting order";
+"SORT_BY" = "Sort By";
+"SORT_NOTIFICATION" = "Using the same option in a row reverses the sorting order.";
 /* Noun, not verb: the label of a search field or search button (French: "Recherche", not "Rechercher") */
 "SEARCH" = "Search";
 "SEARCH_NO_RESULTS" = "No results";
@@ -429,7 +430,7 @@
 "ARTISTS" = "Artists";
 "EPISODES" = "Episodes";
 "GENRES" = "Genres";
-"ALL_VIDEOS" = "All videos";
+"ALL_VIDEOS" = "All Videos";
 "VIDEOS" = "Videos";
 "SONGS" = "Songs";
 "PLAYLISTS" = "Playlists";
@@ -440,14 +441,14 @@
 "PODCAST_CONTINUE_LISTENING" = "Continue Listening";
 "PODCAST_LATEST_EPISODES" = "Latest Episodes";
 "PODCAST_SHOWS" = "Shows";
-"PODCAST_SORT_EPISODES_HINT" = "Sort the episodes in this show";
+"PODCAST_SORT_EPISODES_HINT" = "Sorts the episodes in this show.";
 "PODCAST_MARK_ALL_AS_PLAYED" = "Mark All as Played";
 "PODCAST_TIME_LEFT" = "%@ left";
 "PODCAST_EXPORT_MEDIA_FILE" = "Export Media File";
 "PODCAST_EPISODE_COUNT" = "%d episodes";
-"PODCAST_EPISODE_DOWNLOAD" = "Download episode";
+"PODCAST_EPISODE_DOWNLOAD" = "Download Episode";
 "PODCAST_EPISODE_DOWNLOADED" = "Episode downloaded";
-"PODCAST_EPISODE_CANCEL_DOWNLOAD" = "Cancel download";
+"PODCAST_EPISODE_CANCEL_DOWNLOAD" = "Cancel Download";
 "PODCAST_DELETE_DOWNLOAD_TITLE" = "Remove Download";
 "PODCAST_DELETE_DOWNLOAD_MESSAGE" = "This will delete the downloaded copy of this episode. You can download it again later.";
 "PODCAST_UNSUBSCRIBE" = "Unsubscribe";
@@ -468,7 +469,7 @@
 "PODCAST_SUBSCRIBE_FEEDS_MESSAGE" = "This file contains %d podcast feeds.";
 "PODCAST_SUBSCRIBE_PARTIAL" = "%d of %d feeds could not be added.";
 "PODCAST_DIRECTORY_TITLE" = "Browse";
-"PODCAST_DIRECTORY_BROWSE" = "Browse the directory";
+"PODCAST_DIRECTORY_BROWSE" = "Browse the Directory";
 "PODCAST_DIRECTORY_TOP_CHARTS" = "Top Charts";
 "PODCAST_DIRECTORY_NEW" = "New & Noteworthy";
 "PODCAST_DIRECTORY_LANGUAGE" = "Language";
@@ -500,10 +501,10 @@
 "PODCAST_CATEGORY_TECHNOLOGY" = "Technology";
 "PODCAST_CATEGORY_TRUE_CRIME" = "True Crime";
 "PODCAST_CATEGORY_TV_FILM" = "TV & Film";
-"VIDEO_GROUPS" = "Video groups";
+"VIDEO_GROUPS" = "Video Groups";
 "HISTORY" = "History";
 "MEDIA_LIBRARY_LABEL" = "Library";
-"MODIFIED_DATE" = "Modified date";
+"MODIFIED_DATE" = "Modified Date";
 "NAME" = "Name";
 
 // MARK: - EDIT
@@ -513,72 +514,72 @@
 "BUTTON_EDIT" = "Edit";
 
 "BUTTON_SELECT" = "Select";
-"BUTTON_SELECT_HINT" = "Select button";
+"BUTTON_SELECT_HINT" = "Enters selection mode.";
 
-"BUTTON_SELECT_ALL" = "Select all";
-"BUTTON_SELECT_ALL_HINT" = "Select all the media items present in this view";
+"BUTTON_SELECT_ALL" = "Select All";
+"BUTTON_SELECT_ALL_HINT" = "Selects all media items in this view.";
 
 "BUTTON_CLEAR" = "Clear";
 "CLEAR_HISTORY_TITLE" = "Clear History";
-"CLEAR_HISTORY_MESSAGE" = "Confirm clearing history";
+"CLEAR_HISTORY_MESSAGE" = "Confirm clearing history.";
 "PLAYBACK_HISTORY_DISABLE_WARNING" = "Deactivating the playback history hides the history, the playback progress and the new and played markers. VLC keeps saving your activity for media in your library and restores it when the history is turned back on.";
 
 "ADD_TO_PLAYLIST" = "Add to Playlist";
-"ADD_TO_PLAYLIST_HINT" = "Open the add to playlist menu";
+"ADD_TO_PLAYLIST_HINT" = "Opens the Add to Playlist menu.";
 
-"PLAY_AS_AUDIO" = "Play as audio";
-"PLAY_AS_AUDIO_HINT" = "Play the video file as an audio file.";
+"PLAY_AS_AUDIO" = "Play as Audio";
+"PLAY_AS_AUDIO_HINT" = "Plays the video file as audio only.";
 
 "MARK_AS_PLAYED" = "Mark as Played";
-"MARK_AS_PLAYED_HINT" = "Mark the media as played";
+"MARK_AS_PLAYED_HINT" = "Marks the media as played.";
 "MARK_AS_UNPLAYED" = "Mark as Unplayed";
-"MARK_AS_UNPLAYED_HINT" = "Mark the media as unplayed";
+"MARK_AS_UNPLAYED_HINT" = "Marks the media as unplayed.";
 
 "PLAYLIST_PLACEHOLDER" = "Playlist title";
 "PLAYLIST_DESCRIPTION" = "Choose a title for your new playlist";
-"PLAYLIST_CREATION" = "Create a new playlist";
-"PLAYLIST_CREATION_HINT" = "Show an interactive action to create a playlist";
-"ERROR_PLAYLIST_CREATION" = "Failed to create a playlist";
-"ERROR_PLAYLIST_TRACKS" = "Failed to retrieve tracks";
+"PLAYLIST_CREATION" = "Create a New Playlist";
+"PLAYLIST_CREATION_HINT" = "Creates a new playlist.";
+"ERROR_PLAYLIST_CREATION" = "Failed to Create a Playlist";
+"ERROR_PLAYLIST_TRACKS" = "Failed to Retrieve Tracks";
 
-"ERROR_RENAME_FAILED" = "Renaming failed";
+"ERROR_RENAME_FAILED" = "Renaming Failed";
 "ERROR_EMPTY_NAME" = "The title can't be empty";
 
 "SHARE_LABEL" = "Share";
-"SHARE_HINT" = "Share selected files";
-"RENAME_HINT" = "Rename selected files";
-"DELETE_HINT" = "Delete selected files";
+"SHARE_HINT" = "Shares the selected files.";
+"RENAME_HINT" = "Renames the selected files.";
+"DELETE_HINT" = "Deletes the selected files.";
 
-"ADDITIONAL_OPTIONS" = "Additional options";
+"ADDITIONAL_OPTIONS" = "Additional Options";
 
 // MARK: - Sort
 
 "GRID_LAYOUT" = "Grid";
 "LIST_LAYOUT" = "List";
-"HIDE_FEAT_ARTISTS" = "Hide feat. artists";
-"HIDE_TRACK_NUMBERS" = "Hide track numbers";
+"HIDE_FEAT_ARTISTS" = "Hide Feat. Artists";
+"HIDE_TRACK_NUMBERS" = "Hide Track Numbers";
 
 // MARK: - VLCMediaLibraryKit - Sorting Criteria
 
 "ALPHA" = "Alphanumerically";
 "DURATION" = "Duration";
-"INSERTION_DATE" = "Insertion date";
-"LAST_MODIFICATION_DATE" = "Last modification date";
-"RELEASE_DATE" = "Release date";
-"FILE_SIZE" = "File size";
+"INSERTION_DATE" = "Insertion Date";
+"LAST_MODIFICATION_DATE" = "Last Modification Date";
+"RELEASE_DATE" = "Release Date";
+"FILE_SIZE" = "File Size";
 "ARTIST" = "Artist";
-"PLAY_COUNT" = "Play count";
+"PLAY_COUNT" = "Play Count";
 "ALBUM" = "Album";
 "FILENAME" = "Filename";
-"TRACK_NUMBER" = "Track number";
-"NB_AUDIO" = "Number of audio";
-"NB_MEDIA" = "Number of media";
-"NB_VIDEO" = "Number of video";
-"NB_ALBUM" = "Number of albums";
-"LAST_PLAYBACK_DATE" = "Last playback date";
+"TRACK_NUMBER" = "Track Number";
+"NB_AUDIO" = "Number of Audio Files";
+"NB_MEDIA" = "Number of Media";
+"NB_VIDEO" = "Number of Video Files";
+"NB_ALBUM" = "Number of Albums";
+"LAST_PLAYBACK_DATE" = "Last Playback Date";
 "TRACK_ID" = "Track ID";
 "CUSTOM" = "Custom";
-"TRACK_NB_RELEASE_YEAR" = "Track Number, Albums by release date";
+"TRACK_NB_RELEASE_YEAR" = "Track Number, Albums by Release Date";
 
 // MARK: - VLCNetworkLoginTVViewController
 
@@ -589,30 +590,30 @@
 "UNKNOWN_ARTIST" = "Unknown Artist";
 "VARIOUS_ARTIST" = "Various Artists";
 "UNKNOWN_ALBUM" = "Unknown Album";
-"SINGLE_ITEM_SELECTED" = "item selected";
-"MULTIPLE_ITEMS_SELECTED" = "items selected";
+"SINGLE_ITEM_SELECTED" = "Item Selected";
+"MULTIPLE_ITEMS_SELECTED" = "Items Selected";
 
 // MARK: - VideoPlayerControls
 
-"SECONDARY_SUBTITLE" = "Secondary Subtitle...";
+"SECONDARY_SUBTITLE" = "Secondary Subtitle…";
 "SUBTITLE_AND_TRACK_BUTTON" = "Subtitles and audio tracks";
-"SUBTITLE_AND_TRACK_HINT" = "Choose subtitle or audio tracks";
+"SUBTITLE_AND_TRACK_HINT" = "Shows the subtitle and audio track options.";
 
 "ROTATION_LOCK_BUTTON" = "Rotation lock";
-"ROTATION_LOCK_HINT" = "Lock video to current orientation";
+"ROTATION_LOCK_HINT" = "Locks the video to the current orientation.";
 
-"REPEAT_HINT" = "Repeat same media";
-"DO_NOT_REPEAT_HINT" = "Do not repeat media list";
-"REPEAT_ALL_HINT" = "Repeat media list";
+"REPEAT_HINT" = "Repeats the current item.";
+"DO_NOT_REPEAT_HINT" = "Plays the media list once.";
+"REPEAT_ALL_HINT" = "Repeats the media list.";
 
 "BACKWARD_BUTTON" = "Backward";
-"BACKWARD_HINT" = "Jump Backwards";
+"BACKWARD_HINT" = "Jumps backward.";
 
 "PREVIOUS_BUTTON" = "Previous";
-"PREVIOUS_HINT" = "Previous media";
+"PREVIOUS_HINT" = "Plays the previous item.";
 
 "PLAY_PAUSE_BUTTON" = "Play or pause";
-"PLAY_PAUSE_HINT" = "Play or Pause current playback";
+"PLAY_PAUSE_HINT" = "Plays or pauses the current item.";
 
 "STOP_BUTTON" = "Stop";
 "CLOSE_HINT" = "Stop the playback";
@@ -620,20 +621,20 @@
 "MINIMIZE_BUTTON" = "Minimize";
 "MINIMIZE_HINT" = "Minimize the player";
 
-"NEXT_HINT" = "Next media";
+"NEXT_HINT" = "Plays the next item.";
 
 "FORWARD_BUTTON" = "Forward";
-"FORWARD_HINT" = "Jump forwards";
+"FORWARD_HINT" = "Jumps forward.";
 
-"INTERFACE_LOCK_BUTTON" = "Lock interface";
+"INTERFACE_LOCK_BUTTON" = "Lock Interface";
 
 "BRIGHTNESS" = "Brightness";
 "VOLUME" = "Volume";
 
-"SELECT_A_MARK" = "Select the A mark";
-"SELECT_A_MARK_HINT" = "Select the A mark of the AB loop";
-"SELECT_B_MARK" = "Select the B mark";
-"SELECT_B_MARK_HINT" = "Select the B mark of the AB loop";
+"SELECT_A_MARK" = "Select the A Mark";
+"SELECT_A_MARK_HINT" = "Selects the A mark of the A→B loop.";
+"SELECT_B_MARK" = "Select the B Mark";
+"SELECT_B_MARK_HINT" = "Selects the B mark of the A→B loop.";
 
 "AB_LOOP" = "A→B Loop";
 "AB_LOOP_MARKS" = "A→B Loop Marks";
@@ -641,17 +642,17 @@
 "RESET_AB_LOOP" = "Do you want to remove the A→B loop?";
 "RESET_AB_LOOP_MARKS" = "Do you want to reset the A→B loop marks?";
 
-"SHUFFLE_HINT" = "Shuffle media list";
-"SHUFFLE_OFF_HINT" = "Do not shuffle media list";
+"SHUFFLE_HINT" = "Shuffles the media list.";
+"SHUFFLE_OFF_HINT" = "Plays the media list in order.";
 
 "ASPECT_RATIO_TITLE" = "Aspect Ratios";
 "VIDEO_ASPECT_RATIO_BUTTON" = "Video aspect ratio";
-"VIDEO_ASPECT_RATIO_HINT" = "Change the aspect ratio of the current video";
+"VIDEO_ASPECT_RATIO_HINT" = "Changes the aspect ratio of the current video.";
 
 "MORE_OPTIONS_BUTTON" = "More";
-"MORE_OPTIONS_HINT" = "View more option controls";
+"MORE_OPTIONS_HINT" = "Shows more options.";
 
-"PLAYER_WARNING_SUBTITLE_CAST_TITLE" = "Subtitles unsupported";
+"PLAYER_WARNING_SUBTITLE_CAST_TITLE" = "Subtitles Unsupported";
 "PLAYER_WARNING_SUBTITLE_CAST_DESCRIPTION" = "Subtitles are not yet supported while casting.";
 
 // MARK: - More Options
@@ -660,40 +661,40 @@
 "ADD_BOOKMARK" = "Add Bookmark";
 "BOOKMARK_DEFAULT_NAME" = "Bookmark at";
 "BOOKMARK_PLACEHOLDER" = "Bookmark title";
-"BOOKMARK_RENAME_TITLE" = "Rename bookmark";
-"BOOKMARK_DELETE_TITLE" = "Delete bookmark";
-"BOOKMARK_DELETE_MESSAGE" = "Confirm the deletion of the bookmark";
-"INCREASE_BUTTON" = "Increase button";
-"DECREASE_BUTTON" = "Decrease button";
+"BOOKMARK_RENAME_TITLE" = "Rename Bookmark";
+"BOOKMARK_DELETE_TITLE" = "Delete Bookmark";
+"BOOKMARK_DELETE_MESSAGE" = "Confirm the deletion of the bookmark.";
+"INCREASE_BUTTON" = "Increase";
+"DECREASE_BUTTON" = "Decrease";
 "SNAPSHOT_SAVED" = "Snapshot Saved";
-"SNAPSHOT_SAVED_TO_CAMERA_ROLL" = "Snapshot saved to Camera Roll";
+"SNAPSHOT_SAVED_TO_CAMERA_ROLL" = "Snapshot saved to Photos";
 "SNAPSHOT_FAILED" = "Snapshot Failed";
 "SNAPSHOT_FAILED_MESSAGE" = "Unable to save snapshot. Please ensure photo library access is granted.";
 
 // MARK: - Settings
-"FORCE_RESCAN_TITLE" = "Force media library rescan";
+"FORCE_RESCAN_TITLE" = "Force Media Library Rescan";
 "FORCE_RESCAN_MESSAGE" = "Do you want to force VLC to rescan your media library?\nIt could take some time.";
 
 "FEEDBACK_EMAIL_TITLE" = "Feedback about VLC on iOS and iPadOS";
-"FEEDBACK_EMAIL_NOT_POSSIBLE_TITLE" = "Mail account not configured";
+"FEEDBACK_EMAIL_NOT_POSSIBLE_TITLE" = "Mail Account Not Configured";
 "FEEDBACK_EMAIL_NOT_POSSIBLE_LONG" = "Contact us through %@ from another device.";
 
 
-"SETTINGS_RESET_TITLE" = "Reset the settings";
+"SETTINGS_RESET_TITLE" = "Reset Settings";
 "SETTINGS_RESET_MESSAGE" = "Do you want to reset all the settings to their default values?";
 
 "SETTINGS_PLAY_ALL_ALWAYS" = "Always";
-"SETTINGS_PLAY_ALL_COLLECTIONS_ONLY" = "Collections only";
-"SETTINGS_PLAY_ALL_PLAYLISTS_ONLY" = "Playlists only";
+"SETTINGS_PLAY_ALL_COLLECTIONS_ONLY" = "Collections Only";
+"SETTINGS_PLAY_ALL_PLAYLISTS_ONLY" = "Playlists Only";
 "SETTINGS_PLAY_ALL_NEVER" = "Never";
 
-"SETTINGS_SYNC_MEDIA_LIBRARY_TITLE" = "Sync media library to Apple Watch";
+"SETTINGS_SYNC_MEDIA_LIBRARY_TITLE" = "Sync Media Library to Apple Watch";
 "SETTINGS_SYNC_MEDIA_LIBRARY_MESSAGE" = "This sends a snapshot of the iPhone's current media library (%@) to the Apple Watch for display. It does not download the individual audio files themselves.";
 
 // MARK: - Local Network
 
 "SMBV1_WARN_TITLE" = "SMBv1 Connection Warning";
-"SMBV1_WARN_DESCRIPTION" = "We detected an old protocol (SMBv1).\nAre you really sure to continue with SMBv1?\nWe advise upgrading or changing your server settings.";
+"SMBV1_WARN_DESCRIPTION" = "We detected an old protocol (SMBv1).\nAre you sure you want to continue with SMBv1?\nWe advise upgrading or changing your server settings.";
 "SMBV1_CONTINUE" = "Continue with SMBv1";
 "SMBV1_NEXT_PROTOCOL" = "Try SMBv2/v3";
 
@@ -703,25 +704,25 @@
 
 // MARK: - Media groups
 
-"ADD_TO_MEDIA_GROUP" = "Add to media group";
-"ADD_TO_MEDIA_GROUP_HINT" = "Open the add to media group menu";
+"ADD_TO_MEDIA_GROUP" = "Add to Media Group";
+"ADD_TO_MEDIA_GROUP_HINT" = "Opens the Add to Media Group menu.";
 
-"MEDIA_GROUPS" = "Media groups";
+"MEDIA_GROUPS" = "Media Groups";
 "MEDIA_GROUPS_DESCRIPTION" = "Choose a title for your new media group";
 "MEDIA_GROUPS_PLACEHOLDER" = "Media group title";
 
-"REMOVE_FROM_MEDIA_GROUP" = "Remove from media group";
-"REMOVE_FROM_MEDIA_GROUP_HINT" = "Remove selection from the media group";
+"REMOVE_FROM_MEDIA_GROUP" = "Remove from Media Group";
+"REMOVE_FROM_MEDIA_GROUP_HINT" = "Removes the selection from the media group.";
 
-"MEDIA_GROUP_CREATION" = "New media group";
-"MEDIA_GROUP_CREATION_HINT" = "Show alert to create a playlist";
-"MEDIA_GROUP_MOVE_TO_ROOT" = "Move content to top level";
-"MEDIA_GROUP_MOVE_TO_ROOT_HINT" = "Moves the content of the selection to the top level";
+"MEDIA_GROUP_CREATION" = "New Media Group";
+"MEDIA_GROUP_CREATION_HINT" = "Creates a new media group.";
+"MEDIA_GROUP_MOVE_TO_ROOT" = "Move Content to Top Level";
+"MEDIA_GROUP_MOVE_TO_ROOT_HINT" = "Moves the content of the selection to the top level.";
 
 "BUTTON_REGROUP" = "Regroup";
-"BUTTON_REGROUP_TITLE" = "Regroup selection";
-"BUTTON_REGROUP_HINT" = "Attempt to regroup automatically single media.";
-"BUTTON_REGROUP_DESCRIPTION" = "Are you sure to attempt to regroup automatically single media?\nThis can take some time.";
+"BUTTON_REGROUP_TITLE" = "Regroup Selection";
+"BUTTON_REGROUP_HINT" = "Attempts to automatically regroup individual media.";
+"BUTTON_REGROUP_DESCRIPTION" = "Are you sure you want to automatically regroup individual media?\nThis can take some time.";
 
 // MARK: - Files.app persistence file
 "MEDIALIBRARY_FILES_PLACEHOLDER" = "Place media here to add them";
@@ -729,32 +730,32 @@
 
 // MARK: - QueueViewController
 
-"PLAY_HINT" = "Play";
+"PLAY_HINT" = "Plays the selection.";
 "PLAY_LABEL" = "Play";
-"PLAY_NEXT_IN_QUEUE_HINT" = "Play next in queue";
-"PLAY_NEXT_IN_QUEUE_LABEL" = "Play next in queue";
-"APPEND_TO_QUEUE_HINT" = "Append to queue";
-"APPEND_TO_QUEUE_LABEL" = "Append to queue";
+"PLAY_NEXT_IN_QUEUE_HINT" = "Queues the selection to play next.";
+"PLAY_NEXT_IN_QUEUE_LABEL" = "Play Next in Queue";
+"APPEND_TO_QUEUE_HINT" = "Adds the selection to the end of the queue.";
+"APPEND_TO_QUEUE_LABEL" = "Append to Queue";
 "ENQUEUE_LABEL" = "Enqueue";
 "QUEUE_LABEL" = "Queue";
 
-"DISPLAY_AS" = "Display as";
+"DISPLAY_AS" = "Display As";
 "VIEW_OPTIONS" = "View Options";
 "MEDIA_TYPE" = "Media Type";
 "MEDIA_TYPE_ANY" = "Any";
 
 // MARK: - AudioMiniPlayer playback controls menu
-"MENU_PLAYBACK_CONTROLS" = "Playback controls";
-"MENU_REPEAT_DISABLED" = "Do not repeat";
-"MENU_REPEAT_SINGLE" = "Repeat one";
-"MENU_REPEAT_ALL" = "Repeat all";
+"MENU_PLAYBACK_CONTROLS" = "Playback Controls";
+"MENU_REPEAT_DISABLED" = "Do Not Repeat";
+"MENU_REPEAT_SINGLE" = "Repeat One";
+"MENU_REPEAT_ALL" = "Repeat All";
 
 // MARK: - Donation
 "DONATION_CUSTOM_AMOUNT" = "Enter Custom Amount";
 "DONATION_TITLE" = "Privacy over profit";
 "DONATION_DESCRIPTION" = "Private, open-source multimedia, funded by you. No ads, no tracking, no compromise. Free for everyone to use. Donate now to support VideoLAN.";
 "DONATION_WINDOW_TITLE" = "Make a Donation to VideoLAN";
-"DONATE_CC_DC" = "Credit or Debit card";
+"DONATE_CC_DC" = "Credit or Debit Card";
 "DONATION_CHOOSE_PP" = "Please select your payment provider";
 "DONATION_CHOOSE_CURRENCY" = "Please select a currency";
 "DONATION_AMOUNT" = "Donation amount: %@";
@@ -763,16 +764,16 @@
 "DONATION_CC_EXPIRY_DATE_MONTH" = "MM";
 "DONATION_CC_EXPIRY_DATE_YEAR" = "YY";
 "DONATION_CC_CVV" = "CVV";
-"DONATION_APPLE_PAY_NOT_POSSIBLE" = "Failure configuring Apple Pay";
+"DONATION_APPLE_PAY_NOT_POSSIBLE" = "Failure Configuring Apple Pay";
 "DONATION_APPLE_PAY_NOT_POSSIBLE_LONG" = "VLC failed to configure Apple Pay to perform your donation. Please choose a different payment provider to continue.";
 "DONATION_DONATE_BUTTON" = "Donate";
-"PURCHASE_FAILED" = "Purchase Failed.";
-"SEND_DONATION" = "Send your donation";
-"PURCHASE_SUCESS_TITLE" = "Donation sent";
+"PURCHASE_FAILED" = "Donation Failed";
+"SEND_DONATION" = "Send Your Donation";
+"PURCHASE_SUCESS_TITLE" = "Donation Sent";
 "PURCHASE_SUCESS_DESCRIPTION" = "Thank you for your donation!";
 "DONATION_CONTINUE" = "Continue";
-"BUTTON_NOT_NOW" = "Not now";
-"DONATION_NAGSCREEN_TITLE" = "Donate today";
+"BUTTON_NOT_NOW" = "Not Now";
+"DONATION_NAGSCREEN_TITLE" = "Donate Today";
 "DONATION_NAGSCREEN_SUBTITLE" = "Support free and open source multimedia";
 "DONATION_INVOICES" = "Invoices";
 "DONATION_RECEIPTS" = "Receipts";
@@ -784,7 +785,7 @@
 "DONATION_ONCE" = "One-Time";
 "DONATION_UPDATE_MONTHLY" = "Update Regular Donation";
 "DONATION_VIDEOLAN" = "Donation to VideoLAN";
-"DONATION_CANCEL_LONG" = "We are sad to see you cancelling the regular monthly donations to VideoLAN. Your previous support means a lot to us. Thank you so much!";
+"DONATION_CANCEL_LONG" = "We are sad to see you canceling the regular monthly donations to VideoLAN. Your previous support means a lot to us. Thank you so much!";
 "DONATION_BANK_TRANSFER" = "Bank Transfer";
 "DONATION_BANK_TRANSFER_LONG" = "Stripe processes donations made to VideoLAN. VideoLAN does not store or collect your personal information.";
 "DONATION_BUTTON_AGREE" = "Agree";
@@ -796,18 +797,18 @@
 
 // MARK: - Playback keyboard shortcuts
 
-"KEY_JUMP_BACKWARDS" = "Jump backwards";
-"KEY_JUMP_FORWARDS" = "Jump forwards";
-"KEY_INCREASE_PLAYBACK_SPEED" = "Increase playback speed";
-"KEY_DECREASE_PLAYBACK_SPEED" = "Decrease playback speed";
-"KEY_RESET_PLAYBACK_SPEED" = "Reset playback speed";
-"KEY_DECREASE_SUBTITLE_DELAY" = "Decrease subtitle delay";
-"KEY_INCREASE_SUBTITLE_DELAY" = "Increase subtitle delay";
-"KEY_DECREASE_AUDIO_DELAY" = "Decrease audio delay";
-"KEY_INCREASE_AUDIO_DELAY" = "Increase audio delay";
-"KEY_SEEK_TO_PERCENT" = "Seek to %i%% of duration";
-"KEY_NEXT_FRAME" = "Jump to the next frame";
-"KEY_PREVIOUS_FRAME" = "Jump to the previous frame";
+"KEY_JUMP_BACKWARDS" = "Jump Backward";
+"KEY_JUMP_FORWARDS" = "Jump Forward";
+"KEY_INCREASE_PLAYBACK_SPEED" = "Increase Playback Speed";
+"KEY_DECREASE_PLAYBACK_SPEED" = "Decrease Playback Speed";
+"KEY_RESET_PLAYBACK_SPEED" = "Reset Playback Speed";
+"KEY_DECREASE_SUBTITLE_DELAY" = "Decrease Subtitle Delay";
+"KEY_INCREASE_SUBTITLE_DELAY" = "Increase Subtitle Delay";
+"KEY_DECREASE_AUDIO_DELAY" = "Decrease Audio Delay";
+"KEY_INCREASE_AUDIO_DELAY" = "Increase Audio Delay";
+"KEY_SEEK_TO_PERCENT" = "Seek to %i%% of Duration";
+"KEY_NEXT_FRAME" = "Jump to the Next Frame";
+"KEY_PREVIOUS_FRAME" = "Jump to the Previous Frame";
 
 // MARK: - Custom Playback Speed
 
@@ -825,7 +826,7 @@
 "DELETE_MULTIPLE_TITLE" = "Delete \"%@\" and %d others?";
 
 // MARK: - AppIntent Strings
-"APPINTENT_PLAY_MEDIA_TITLE" = "Play in the background";
+"APPINTENT_PLAY_MEDIA_TITLE" = "Play in the Background";
 "APPINTENT_PLAY_MEDIA_DESCRIPTION" = "Play the selected playlist in the background without opening the app.";
 "APPINTENT_PLAY_MEDIA_PLAY_${mediaName}" = "Play ${mediaName} in the background";
 
@@ -884,15 +885,15 @@
 
 //MARK: - Playlist Add Action Status
 "ADD_TO_PLAYLIST_STATUS_MESSAGE" = "Added %d media to %@";
-"ADD_ALERT_TITLE" = "Selection found in playlist";
-"ADD_ALERT_MESSAGE_SINGLE" = "You are trying to add a media that is already part of %@";
-"ADD_ALERT_MESSAGE_MULTIPLE" = "You are trying to add %d media that are already part of %@";
+"ADD_ALERT_TITLE" = "Selection Found in Playlist";
+"ADD_ALERT_MESSAGE_SINGLE" = "You are trying to add a media item that is already part of %@.";
+"ADD_ALERT_MESSAGE_MULTIPLE" = "You are trying to add %d media that are already part of %@.";
 
 //MARK: - Last played playlist indicator
 "LAST_PLAYED_PLAYLIST_LABEL_TITLE" = "Last Played";
 
 //MARK - something with folders
-"BUTTON_FOLDER_HINT" = "Browse your folders";
+"BUTTON_FOLDER_HINT" = "Shows your folders.";
 "EMPTY_FOLDER" = "Empty Folder";
 "EMPTY_FOLDER_DES_VIDEO" = "We couldn't find any videos here. This folder may still contain audio files.";
 "EMPTY_FOLDER_DES_AUDIO" = "We couldn't find any audio files here. This folder may still contain videos.";
@@ -918,7 +919,7 @@
 "NO_DELAY" = "No delay";
 "SUBTITLE_ASSIGN_PRIMARY" = "Assign primary subtitle";
 "SUBTITLE_ASSIGN_SECONDARY" = "Assign secondary subtitle";
-"LAST_PLAYED" = "Last played";
+"LAST_PLAYED" = "Last Played";
 "LAST_PLAYED_MEDIALIST" = "Last played medialist";
 "SHARE_EXTENSION_IMPORTING" = "Adding to VLC…";
 "SHARE_EXTENSION_IMPORTED" = "Added to VLC";
@@ -930,14 +931,14 @@
 // MARK: - Radio Stations WatchOS
 "STATION_LOAD_ERROR" = "There's been an error loading the station. Please try again.";
 "RADIO_GENERIC_ERROR" = "Something went wrong";
-"RADIO_DATA_LOAD_ERROR" = "There's been an error loading the data";
+"RADIO_DATA_LOAD_ERROR" = "There's been an error loading the data.";
 "DISCOVER_LABEL" = "Discover";
 "RECENTS" = "Recents";
 
 
 // MARK: - Media library corruption
-"MEDIALIBRARY_CORRUPTION_TITLE" = "Media Library damaged";
-"MEDIALIBRARY_CORRUPTION_MESSAGE" = "VLC needs to rebuild its media library due to corruption. Playlists and playback positions may be lost. Send us the damaged database, which includes the names of your media and playlists, so we can find out why?";
+"MEDIALIBRARY_CORRUPTION_TITLE" = "Media Library Damaged";
+"MEDIALIBRARY_CORRUPTION_MESSAGE" = "VLC needs to rebuild its media library due to corruption. Playlists and playback positions may be lost. Would you like to send us the damaged database, which includes the names of your media and playlists, so we can find out why?";
 "MEDIALIBRARY_CORRUPTION_SEND" = "Send Report";
 "MEDIALIBRARY_CORRUPTION_DISMISS" = "Don't Send";
 "MEDIALIBRARY_CORRUPTION_EMAIL_TITLE" = "Damaged media library database";

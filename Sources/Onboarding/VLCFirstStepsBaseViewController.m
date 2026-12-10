@@ -12,9 +12,10 @@
 
 #import "VLCFirstStepsBaseViewController.h"
 #if TARGET_OS_IOS
-#import "VLCFirstStepsiTunesSyncViewController.h"
+#import "VLCFirstStepsPhotosViewController.h"
 #import "VLCFirstStepsCloudViewController.h"
 #endif
+#import "VLCFirstStepsExternalFolderViewController.h"
 #import "VLCFirstStepsDonateViewController.h"
 #import "VLCFirstStepsWifiSharingViewController.h"
 #import "VLCDonationNavigationController.h"
@@ -124,13 +125,15 @@
 
 - (void)configureCentral
 {
+    NSString *identifier = NSStringFromClass(self.class);
     [self.centralParts enumerateObjectsUsingBlock:^(UIView *part, NSUInteger idx, BOOL * _Nonnull stop) {
-        part.hidden = idx != self.page;
-        if (idx == self.page) {
+        BOOL isCurrentPart = [part.restorationIdentifier isEqualToString:identifier];
+        part.hidden = !isCurrentPart;
+        if (isCurrentPart) {
             for (UIView *view in self.centralView.subviews) {
                 [view removeFromSuperview];
             }
-            UIGraphicsBeginImageContext(part.frame.size);
+            UIGraphicsBeginImageContextWithOptions(part.frame.size, NO, 0.0);
             [part.layer renderInContext:UIGraphicsGetCurrentContext()];
             UIImage *img = UIGraphicsGetImageFromCurrentImageContext();
             UIImageView *imageView = [[UIImageView alloc] initWithImage:img];
@@ -285,11 +288,14 @@
 + (NSArray *)pageClasses
 {
     return @[
+        [VLCFirstStepsWifiSharingViewController class],
 #if TARGET_OS_IOS
-        [VLCFirstStepsiTunesSyncViewController class],
+        [VLCFirstStepsPhotosViewController class],
+#endif
+        [VLCFirstStepsExternalFolderViewController class],
+#if TARGET_OS_IOS
         [VLCFirstStepsCloudViewController class],
 #endif
-        [VLCFirstStepsWifiSharingViewController class],
         [VLCFirstStepsDonateViewController class],
     ];
 }

@@ -1,11 +1,12 @@
 /*****************************************************************************
  * AddToCollectionViewController.swift
  *
- * Copyright © 2020 VLC authors and VideoLAN
+ * Copyright © 2020-2026 VLC authors and VideoLAN
  *
  * Authors: Soomin Lee <bubu@mikan.io>
  *          Andrew Breckenridge <asbreckenridge # me.com>
  *          Diogo Simao Marques <dogo@videolabs.io>
+ *          Felix Paul Kühne <fkuehne # videolan.org>
  *
  * Refer to the COPYING file of the official project for license.
  *****************************************************************************/
@@ -24,28 +25,28 @@ protocol AddToCollectionViewControllerDelegate: AnyObject {
 }
 
 class AddToCollectionViewController: UIViewController {
-    @IBOutlet private weak var newCollectionButton: UIButton!
-    @IBOutlet private weak var collectionView: UICollectionView!
-    @IBOutlet weak var collectionViewTopConstraint: NSLayoutConstraint!
+    fileprivate enum Action {
+        case create
+        case moveToRoot
+    }
 
-    private let sidePadding: CGFloat = 10
+    @IBOutlet private weak var collectionView: UICollectionView!
+
+    private let actionsSection = 0
+    private let actionCellIdentifier = "AddToCollectionActionCell"
+    private let collectionCellIdentifier = "AddToCollectionCell"
+    private let artworkSize = CGSize(width: 48, height: 48)
+    private let artworkCornerRadius: CGFloat = 5
     private var collectionModelType: MediaCollectionModel.Type?
+    private var actions = [Action]()
 
     var mlCollection = [MediaCollectionModel]()
-
-    private lazy var collectionViewLayout: UICollectionViewFlowLayout = {
-        let collectionViewLayout = UICollectionViewFlowLayout()
-        collectionViewLayout.minimumLineSpacing = 10
-        collectionViewLayout.minimumInteritemSpacing = 0
-        return collectionViewLayout
-    }()
 
     weak var delegate: AddToCollectionViewControllerDelegate?
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         navigationController?.navigationBar.prefersLargeTitles = false
-        navigationController?.navigationBar.isTranslucent = false
         collectionView.reloadData()
     }
 
@@ -66,18 +67,10 @@ class AddToCollectionViewController: UIViewController {
         return PresentationTheme.current.colors.statusBarStyle
     }
 
-    override func viewSafeAreaInsetsDidChange() {
-        collectionView.collectionViewLayout.invalidateLayout()
-    }
-
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        collectionView.collectionViewLayout.invalidateLayout()
-    }
-
     @objc private func themeDidChange() {
         view.backgroundColor = PresentationTheme.current.colors.background
         collectionView.backgroundColor = PresentationTheme.current.colors.background
+        collectionView.reloadData()
 #if os(iOS)
         setNeedsStatusBarAppearanceUpdate()
 #endif
@@ -87,26 +80,24 @@ class AddToCollectionViewController: UIViewController {
         dismiss(animated: true, completion: nil)
     }
 
-    func updateInterface(for collectionModelType: MediaCollectionModel.Type, isOnlyCreation: Bool = false) {
+    func updateInterface(for collectionModelType: MediaCollectionModel.Type) {
         if collectionModelType is VLCMLPlaylist.Type {
-            title = isOnlyCreation ? NSLocalizedString("PLAYLIST_CREATION", comment: "") : NSLocalizedString("ADD_TO_PLAYLIST", comment: "")
-            collectionViewTopConstraint.constant = 10
-            collectionView.allowsSelection = !isOnlyCreation
+            title = NSLocalizedString("ADD_TO_PLAYLIST", comment: "")
+            actions = [.create]
         } else {
             title = NSLocalizedString("ADD_TO_MEDIA_GROUP", comment: "")
-            collectionViewTopConstraint.constant = 0
+            actions = [.create, .moveToRoot]
         }
         self.collectionModelType = collectionModelType
-        setupNewCollectionButton(for: collectionModelType)
     }
 
     // MARK: - Create new Actions
 
-    @IBAction private func handleMoveCollection() {
+    private func handleMoveCollection() {
         delegate?.addToCollectionViewControllerMoveCollections(self)
     }
 
-    @IBAction private func handleNewCollection(_ sender: UIButton) {
+    private func handleNewCollection() {
         guard let collectionModelType = collectionModelType else {
             assertionFailure("AddToCollectionViewController: handleNewCollection: Failed to retrieve type")
             return
@@ -130,32 +121,27 @@ class AddToCollectionViewController: UIViewController {
                                                 message: description,
                                                 preferredStyle: .alert)
 
-        alertController.addTextField(configurationHandler: {
-            textField in
-            textField.placeholder = placeholder
-        })
-
         let cancelButton = UIAlertAction(title: NSLocalizedString("BUTTON_CANCEL", comment: ""),
-                                         style: .default)
+                                         style: .cancel)
 
         let confirmAction = UIAlertAction(title: NSLocalizedString("BUTTON_DONE", comment: ""),
                                           style: .default) {
             [weak alertController] _ in
-            guard let alertController = alertController,
-                  let textField = alertController.textFields?.first else { return }
-
-            guard let text = textField.text, text != "" else {
-                DispatchQueue.main.async {
-                    VLCAlertViewController.alertViewManager(title: NSLocalizedString("ERROR_EMPTY_NAME",
-                                                                                     comment: ""),
-                                                            viewController: self)
-                }
-                return
-            }
+            guard let text = alertController?.textFields?.first?.text, !text.isEmpty else { return }
             self.delegate?.addToCollectionViewController(self,
                                                          newCollectionName: text,
                                                          from: collectionModelType)
         }
+        confirmAction.isEnabled = false
+
+        alertController.addTextField(configurationHandler: {
+            textField in
+            textField.placeholder = placeholder
+            textField.addAction(UIAction { action in
+                confirmAction.isEnabled = !((action.sender as? UITextField)?.text ?? "").isEmpty
+            }, for: .editingChanged)
+        })
+
         alertController.addAction(cancelButton)
         alertController.addAction(confirmAction)
         present(alertController, animated: true, completion: nil)
@@ -173,68 +159,104 @@ private extension AddToCollectionViewController {
     }
 
     private func setupNavigationBar() {
-        navigationItem.leftBarButtonItem = UIBarButtonItem(title: NSLocalizedString("BUTTON_CANCEL",
-                                                                                    comment: ""),
-                                                           style: .done,
-                                                           target: self,
-                                                           action: #selector(dismissView))
-    }
-
-    private func setupNewCollectionButton(for type: MediaCollectionModel.Type) {
-        newCollectionButton.layer.masksToBounds = true
-        newCollectionButton.layer.cornerRadius = 10
-        newCollectionButton.backgroundColor = PresentationTheme.current.colors.orangeUI
-
-        var title: String
-        var hint: String
-
-        if type is VLCMLPlaylist.Type {
-            title = NSLocalizedString("PLAYLIST_CREATION", comment: "")
-            hint = NSLocalizedString("PLAYLIST_CREATION_HINT", comment: "")
-        } else {
-            title = NSLocalizedString("MEDIA_GROUP_CREATION", comment: "")
-            hint = NSLocalizedString("MEDIA_GROUP_CREATION_HINT", comment: "")
-        }
-
-        newCollectionButton.setTitle(title, for: .normal)
-        newCollectionButton.titleLabel?.font = UIFont.preferredCustomFont(forTextStyle: .headline)
-        newCollectionButton.accessibilityLabel = title
-        newCollectionButton.accessibilityHint = hint
+        let closeButton = UIBarButtonItem(barButtonSystemItem: .close,
+                                          target: self,
+                                          action: #selector(dismissView))
+        closeButton.tintColor = PresentationTheme.current.colors.orangeUI
+        navigationItem.leftBarButtonItem = closeButton
     }
 
     private func setupCollectionView() {
-        let cellNib = UINib(nibName: MediaCollectionViewCell.nibName, bundle: nil)
-        collectionView.register(cellNib,
-                                forCellWithReuseIdentifier: MediaCollectionViewCell.defaultReuseIdentifier)
-        collectionView.register(MoveToRootHeader.self,
-                                forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader,
-                                withReuseIdentifier: MoveToRootHeader.headerID)
+        var listConfiguration = UICollectionLayoutListConfiguration(appearance: .insetGrouped)
+        listConfiguration.backgroundColor = .clear
+        collectionView.register(UICollectionViewListCell.self, forCellWithReuseIdentifier: actionCellIdentifier)
+        collectionView.register(UICollectionViewListCell.self, forCellWithReuseIdentifier: collectionCellIdentifier)
         collectionView.delegate = self
         collectionView.dataSource = self
-        collectionView.collectionViewLayout = collectionViewLayout
+        collectionView.collectionViewLayout = UICollectionViewCompositionalLayout.list(using: listConfiguration)
         collectionView.backgroundColor = PresentationTheme.current.colors.background
     }
 }
 
-// MARK: - UICollectionViewFlowLayout
+// MARK: - Cell configuration
 
-extension AddToCollectionViewController: UICollectionViewDelegateFlowLayout {
-    func collectionView(_ collectionView: UICollectionView,
-                        layout collectionViewLayout: UICollectionViewLayout,
-                        sizeForItemAt indexPath: IndexPath) -> CGSize {
-        return MediaCollectionViewCell.cellSizeForWidth(collectionView.bounds.size.width,
-                                                        safeAreaInsets: collectionView.safeAreaInsets)
+private extension AddToCollectionViewController {
+    private func configure(_ cell: UICollectionViewListCell, for action: Action) {
+        let colors = PresentationTheme.current.colors
+        var content = cell.defaultContentConfiguration()
+
+        switch action {
+        case .create:
+            content.image = UIImage(systemName: "plus")
+            if collectionModelType is VLCMLPlaylist.Type {
+                content.text = NSLocalizedString("PLAYLIST_CREATION", comment: "")
+                cell.accessibilityHint = NSLocalizedString("PLAYLIST_CREATION_HINT", comment: "")
+            } else {
+                content.text = NSLocalizedString("MEDIA_GROUP_CREATION", comment: "")
+                cell.accessibilityHint = NSLocalizedString("MEDIA_GROUP_CREATION_HINT", comment: "")
+            }
+        case .moveToRoot:
+            content.image = UIImage(systemName: "rectangle.stack.badge.minus")
+            content.text = NSLocalizedString("MEDIA_GROUP_MOVE_TO_ROOT", comment: "")
+            cell.accessibilityHint = NSLocalizedString("MEDIA_GROUP_MOVE_TO_ROOT_HINT", comment: "")
+        }
+
+        content.imageProperties.tintColor = colors.orangeUI
+        content.imageProperties.reservedLayoutSize = artworkSize
+        content.textProperties.color = colors.cellTextColor
+        cell.contentConfiguration = content
+        cell.accessibilityTraits = .button
+        applyBackground(to: cell)
     }
 
-    func collectionView(_ collectionView: UICollectionView,
-                        layout collectionViewLayout: UICollectionViewLayout,
-                        insetForSectionAt section: Int) -> UIEdgeInsets {
-        return UIEdgeInsets(top: 0, left: sidePadding, bottom: 0, right: sidePadding)
+    private func configure(_ cell: UICollectionViewListCell, for collection: MediaCollectionModel) {
+        let colors = PresentationTheme.current.colors
+        var content = UIListContentConfiguration.subtitleCell()
+
+        content.text = collection.title()
+        if let playlist = collection as? VLCMLPlaylist {
+            content.secondaryText = playlist.numberOfTracksString() + " · " + playlist.durationString()
+            cell.accessibilityLabel = playlist.accessibilityText()
+        } else if let mediaGroup = collection as? VLCMLMediaGroup {
+            content.secondaryText = String(format: "%@ · %@", mediaGroup.numberOfTracksString(), mediaGroup.mediaDuration())
+            cell.accessibilityLabel = mediaGroup.accessibilityText()
+        }
+
+        content.image = artwork(for: collection)
+        content.imageProperties.maximumSize = artworkSize
+        content.imageProperties.reservedLayoutSize = artworkSize
+        content.imageProperties.cornerRadius = artworkCornerRadius
+        content.textProperties.color = colors.cellTextColor
+        content.secondaryTextProperties.color = colors.cellDetailTextColor
+        cell.contentConfiguration = content
+        cell.accessibilityTraits = .button
+        applyBackground(to: cell)
     }
 
-    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, referenceSizeForHeaderInSection section: Int) -> CGSize {
-        guard collectionModelType is VLCMLMediaGroup.Type else { return .zero }
-        return CGSize(width: collectionView.frame.width, height: MediaCollectionViewCell.getDefaultConstant())
+    private func applyBackground(to cell: UICollectionViewListCell) {
+        cell.configurationUpdateHandler = { cell, state in
+            var background = UIBackgroundConfiguration.listGroupedCell().updated(for: state)
+            if !state.isHighlighted && !state.isSelected {
+                background.backgroundColor = PresentationTheme.current.colors.cardBackground
+            }
+            cell.backgroundConfiguration = background
+        }
+    }
+
+    private func artwork(for collection: MediaCollectionModel) -> UIImage {
+        let side = artworkSize.width
+        guard let thumbnail = collection.thumbnail() else {
+            return VLCPlaceholderArtwork.placeholderImage(forName: collection.placeholderName(),
+                                                          pixelSize: side * traitCollection.displayScale)
+        }
+
+        let scale = max(side / thumbnail.size.width, side / thumbnail.size.height)
+        let drawSize = CGSize(width: thumbnail.size.width * scale, height: thumbnail.size.height * scale)
+        let renderer = UIGraphicsImageRenderer(size: artworkSize, format: UIGraphicsImageRendererFormat(for: traitCollection))
+        return renderer.image { _ in
+            thumbnail.draw(in: CGRect(x: (side - drawSize.width) / 2, y: (side - drawSize.height) / 2,
+                                      width: drawSize.width, height: drawSize.height))
+        }
     }
 }
 
@@ -242,7 +264,19 @@ extension AddToCollectionViewController: UICollectionViewDelegateFlowLayout {
 
 extension AddToCollectionViewController: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        guard indexPath.row <= mlCollection.count else {
+        collectionView.deselectItem(at: indexPath, animated: true)
+
+        if indexPath.section == actionsSection {
+            switch actions[indexPath.item] {
+            case .create:
+                handleNewCollection()
+            case .moveToRoot:
+                handleMoveCollection()
+            }
+            return
+        }
+
+        guard indexPath.row < mlCollection.count else {
             assertionFailure("AddToPlaylistViewController: didSelectItemAt: IndexPath out of range.")
             return
         }
@@ -260,50 +294,27 @@ extension AddToCollectionViewController: UICollectionViewDataSource {
     }
 
     func numberOfSections(in collectionView: UICollectionView) -> Int {
-        return 1
+        return 2
     }
 
     func collectionView(_ collectionView: UICollectionView,
                         numberOfItemsInSection section: Int) -> Int {
-        return mlCollection.count
+        return section == actionsSection ? actions.count : mlCollection.count
     }
 
     func collectionView(_ collectionView: UICollectionView,
                         cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: MediaCollectionViewCell.defaultReuseIdentifier,
-                                                            for: indexPath) as? MediaCollectionViewCell else {
+        let identifier = indexPath.section == actionsSection ? actionCellIdentifier : collectionCellIdentifier
+        guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: identifier,
+                                                            for: indexPath) as? UICollectionViewListCell else {
             return UICollectionViewCell()
         }
 
-        cell.disableScrollView()
-
-        guard indexPath.row <= mlCollection.count else {
-            assertionFailure("AddToPlaylistViewController: cellForItemAt: IndexPath out of range.")
-            return UICollectionViewCell()
+        if indexPath.section == actionsSection {
+            configure(cell, for: actions[indexPath.item])
+        } else {
+            configure(cell, for: mlCollection[indexPath.item])
         }
-
-        cell.media = mlCollection[indexPath.row] as? VLCMLObject
-        cell.dragIndicatorImageView.isHidden = !collectionView.allowsSelection
         return cell
     }
-
-    func collectionView(_ collectionView: UICollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
-        guard collectionModelType is VLCMLMediaGroup.Type,
-              kind == UICollectionView.elementKindSectionHeader,
-              let header = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: MoveToRootHeader.headerID, for: indexPath) as? MoveToRootHeader
-        else {
-            return UICollectionReusableView()
-        }
-
-        header.delegate = self
-        return header
-    }
-}
-
-extension AddToCollectionViewController: MoveToRootHeaderDelegate {
-    func moveToRootHeader(didTapHeader header: MoveToRootHeader) {
-        guard collectionModelType is VLCMLMediaGroup.Type else { return }
-        delegate?.addToCollectionViewControllerMoveCollections(self)
-    }
-
 }
