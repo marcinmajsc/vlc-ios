@@ -19,10 +19,11 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
 
     @IBOutlet weak var thumbnailView: VLCArtworkImageView!
     @IBOutlet weak var titleLabel: UILabel!
-    @IBOutlet weak var newLabel: UILabel!
+    @IBOutlet weak var newIndicator: UIImageView!
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var progressView: UIProgressView!
     @IBOutlet weak var sizeLabel: UILabel!
+    @IBOutlet weak var resolutionClassBackground: UIVisualEffectView!
     @IBOutlet weak var resolutionClassLabel: UILabel!
 
     @IBOutlet weak var selectionOverlay: UIView!
@@ -43,6 +44,7 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
     private var thumbnailsArray: [VLCArtworkImageView] = []
     private let itemCornerRadius: CGFloat = 5.0
     private let groupCornerRadius: CGFloat = 3.0
+    private let resolutionClassCornerRadius: CGFloat = 4.0
     var lastPlayed: Bool = false
     override class var edgePadding: CGFloat {
         return 12.5
@@ -93,8 +95,7 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
         clipsToBounds = true
         layer.cornerRadius = 2
 
-        newLabel.text = NSLocalizedString("NEW", comment: "")
-        newLabel.textColor = PresentationTheme.current.colors.orangeUI
+        newIndicator.image = BaseCollectionViewCell.newIndicatorImage
 
         groupLastPlayedLabel.text = NSLocalizedString("LAST_PLAYED_PLAYLIST_LABEL_TITLE", comment: "")
         groupLastPlayedLabel.textColor = PresentationTheme.current.colors.orangeUI
@@ -110,9 +111,9 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
         thumbnailView.layer.cornerRadius = itemCornerRadius
 
         resolutionClassLabel.textAlignment = .center
-        resolutionClassLabel.layer.cornerRadius = itemCornerRadius
-        resolutionClassLabel.layer.masksToBounds = true
-        resolutionClassLabel.isHidden = true
+        resolutionClassBackground.layer.cornerRadius = resolutionClassCornerRadius
+        resolutionClassBackground.clipsToBounds = true
+        resolutionClassBackground.isHidden = true
 
         thumbnailsArray = [firstThumbnail, secondThumbnail, thirdThumbnail, fourthThumbnail]
         dynamicFontSizeChange()
@@ -143,21 +144,19 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
         groupTitleLabel.backgroundColor = backgroundColor
         groupSizeLabel.backgroundColor = backgroundColor
         resolutionClassLabel.textColor = UIColor.white
-        resolutionClassLabel.backgroundColor = colors.transparentDarkBackgroundColor
         mediaView.backgroundColor = backgroundColor
         groupView.backgroundColor = backgroundColor
-        newLabel.backgroundColor = backgroundColor
+        newIndicator.tintColor = colors.orangeUI
         groupLastPlayedLabel.backgroundColor = backgroundColor
         thumbnailsBackground.backgroundColor = colors.thumbnailBackgroundColor
     }
 
     @objc fileprivate func dynamicFontSizeChange() {
         titleLabel.font = UIFont.preferredFont(forTextStyle: .headline)
-        newLabel.font = UIFont.preferredCustomFont(forTextStyle: .subheadline).bolded
         groupTitleLabel.font = UIFont.preferredFont(forTextStyle: .headline)
         descriptionLabel.font = UIFont.preferredFont(forTextStyle: .subheadline)
         sizeLabel.font = UIFont.preferredFont(forTextStyle: .subheadline)
-        resolutionClassLabel.font = UIFont.preferredCustomFont(forTextStyle: .caption1).semibolded
+        resolutionClassLabel.font = UIFont.preferredCustomFont(forTextStyle: .caption2).bolded
         groupSizeLabel.font = UIFont.preferredFont(forTextStyle: .subheadline)
         groupLastPlayedLabel.font = UIFont.preferredCustomFont(forTextStyle: .caption1).bolded
     }
@@ -191,13 +190,13 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
             progressView.isHidden = progress < 0
             progressView.progress = progress
         }
-        newLabel.isHidden = !movie.showsNewBadge
+        newIndicator.isHidden = !movie.showsNewBadge || !sizeLabel.isHidden
         sizeLabel.text = movie.formatSize()
         if let resolutionClass = movie.resolutionClass() {
             resolutionClassLabel.text = resolutionClass
-            resolutionClassLabel.isHidden = false
+            resolutionClassBackground.isHidden = false
         } else {
-            resolutionClassLabel.isHidden = true
+            resolutionClassBackground.isHidden = true
         }
         groupLastPlayedLabel.isHidden = true
 
@@ -269,7 +268,7 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
         descriptionLabel.isHidden = description.isEmpty
         descriptionLabel.text = description
 
-        newLabel.isHidden = true
+        newIndicator.isHidden = true
         progressView.isHidden = true
         thumbnailView.contentMode = .scaleAspectFit
 
@@ -312,11 +311,11 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
         let cellWidth = max(floor(overallCellWidthWithoutPadding / numberOfCells), 1)
 
         let titleHeight = UIFont.preferredFont(forTextStyle: .headline).lineHeight
-        let newHeight = UIFont.preferredCustomFont(forTextStyle: .subheadline).bolded.lineHeight
+        let descriptionHeight = UIFont.preferredCustomFont(forTextStyle: .subheadline).bolded.lineHeight
 
-        // title * 2, newLabel, 3 * 4 paddings for lines
+        // title * 2, description, 3 * 4 paddings for lines
 
-        return CGSize(width: cellWidth, height: cellWidth * aspectRatio + titleHeight * 2 + newHeight + (3 * 3))
+        return CGSize(width: cellWidth, height: cellWidth * aspectRatio + titleHeight * 2 + descriptionHeight + (3 * 3))
     }
 
     override func prepareForReuse() {
@@ -326,12 +325,12 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
         descriptionLabel.text = ""
         thumbnailView.setImage(nil, placeholderName: nil)
         progressView.isHidden = true
-        newLabel.isHidden = true
+        newIndicator.isHidden = true
         checkboxImageView.isHidden = true
         selectionOverlay.isHidden = true
         sizeLabel.isHidden = true
         resolutionClassLabel.text = ""
-        resolutionClassLabel.isHidden = true
+        resolutionClassBackground.isHidden = true
         mediaView.isHidden = false
 
         firstThumbnail.setImage(nil, placeholderName: nil)

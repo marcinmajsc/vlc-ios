@@ -210,6 +210,8 @@ class MediaLibraryService: NSObject {
     }
 
     private static let didForceRescan: String = "MediaLibraryDidForceRescan"
+    private static let appliedHideLibrary: String = "MediaLibraryAppliedHideLibraryInFilesApp"
+    private let hidingQueue = DispatchQueue(label: "org.videolan.vlc-ios.medialibrary-hiding")
     private var initRecoveryAttempt = 0
     private var currentDatabasePath = ""
     private var currentMediaPath = ""
@@ -411,7 +413,11 @@ private extension MediaLibraryService {
         includeInDeviceBackup(includeMediaLibrary)
 
         let hideML = UserDefaults.standard.bool(forKey: kVLCSettingHideLibraryInFilesApp)
-        hideMediaLibrary(hideML)
+        if UserDefaults.standard.object(forKey: MediaLibraryService.appliedHideLibrary) as? Bool != hideML {
+            hideMediaLibrary(hideML)
+        } else if hideML {
+            hideMediaLibrary(true, onlyFirstLevel: true)
+        }
 
         if UserDefaults.standard.bool(forKey: MediaLibraryService.didForceRescan) == false {
             privateMediaLib.forceRescan()
@@ -423,11 +429,21 @@ private extension MediaLibraryService {
             VLCMigrationCursor.complete(.banLogsFolder)
         }
 
-        FileManager.default.createFile(atPath: "\(path)/\(NSLocalizedString("MEDIALIBRARY_FILES_PLACEHOLDER", comment: ""))", contents: nil, attributes: nil)
-        try? FileManager.default.removeItem(atPath: "\(path)/\(NSLocalizedString("MEDIALIBRARY_ADDING_PLACEHOLDER", comment: ""))")
+        DispatchQueue.global(qos: .utility).async {
+            let fileManager = FileManager.default
+            let placeholderPath = "\(path)/\(NSLocalizedString("MEDIALIBRARY_FILES_PLACEHOLDER", comment: ""))"
+            if !fileManager.fileExists(atPath: placeholderPath) {
+                fileManager.createFile(atPath: placeholderPath, contents: nil, attributes: nil)
+            }
+            try? fileManager.removeItem(atPath: "\(path)/\(NSLocalizedString("MEDIALIBRARY_ADDING_PLACEHOLDER", comment: ""))")
+        }
 
+        let entryPoint = "file://" + path + "/"
+        let isIndexed = privateMediaLib.isIndexed(entryPoint)
         privateMediaLib.reload()
-        privateMediaLib.discover(onEntryPoint: "file://" + path)
+        if !isIndexed {
+            privateMediaLib.discover(onEntryPoint: entryPoint)
+        }
     }
 
     private func setupMediaLibrary() {
@@ -768,14 +784,17 @@ private extension MediaLibraryService {
 #endif
     }
 
-    @objc func hideMediaLibrary(_ hide: Bool) {
+    @objc func hideMediaLibrary(_ hide: Bool, onlyFirstLevel: Bool = false) {
 #if os(iOS)
         if let documentPath = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true).first {
             var documentURL = URL(fileURLWithPath: documentPath)
             isHidingLibrary = true
             hidingDelegate?.medialibraryDidStartHiding()
-            DispatchQueue.global().async {
-                documentURL.setHidden(hide, recursive: true, onlyFirstLevel: false) {
+            hidingQueue.async {
+                documentURL.setHidden(hide, recursive: true, onlyFirstLevel: onlyFirstLevel) {
+                    DispatchQueue.main.async {
+                        UserDefaults.standard.set(hide, forKey: MediaLibraryService.appliedHideLibrary)
+                    }
                     self.isHidingLibrary = false
                     self.hidingDelegate?.medialibraryDidCompleteHiding()
                 }
@@ -873,12 +892,17 @@ extension MediaLibraryService {
         // This could lead to disk space issues.
         // For now since we do not handle restoration, we delete the `.Trash` folder every time.
         // Run this on a background queue to not block the main thread and have the app killed on launch for taking too long
+        let isReturningToForeground = didSetupMediaLibrary
         DispatchQueue.global(qos: .userInitiated).async {
             _ = try? FileManager.default.removeItem(atPath: documentPath + "/.Trash")
 
 #if os(iOS)
             InboxManager.drainSharedInbox()
 #endif
+
+            guard isReturningToForeground else {
+                return
+            }
 
             DispatchQueue.main.async {
                 // Reload in order to make sure that there is no old artifacts left
