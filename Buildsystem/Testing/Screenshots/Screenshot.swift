@@ -181,13 +181,19 @@ class Screenshot: XCTestCase {
         XCTAssertTrue(closeButton.waitForExistence(timeout: 10.0))
 
         XCUIDevice.shared.orientation = .landscapeLeft
+        wait(timeout: 5.0) {
+            let frame = appWindow().frame
+            return frame.origin == .zero && frame.width > frame.height
+        }
         let moreOptions = app.descendants(matching: .any).matching(identifier: VLCAccessibilityIdentifier.moreOptions).firstMatch
         setVideoControls(visible: false, moreOptions)
         appWindow().coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).doubleTap()
         capture("23_video_player", settleTime: 2.5)
 
-        appWindow().coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)).doubleTap()
-        capture("24_video_player_double_tap_seek", settleTime: 0.3)
+        if !storeShotsOnly {
+            appWindow().coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)).doubleTap()
+            capture("24_video_player_double_tap_seek", settleTime: 0.3)
+        }
 
         setVideoControls(visible: true, moreOptions)
         capture("25_video_player_hud", settleTime: 0.5, storeShot: true)

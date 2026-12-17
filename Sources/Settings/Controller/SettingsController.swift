@@ -83,8 +83,8 @@ class SettingsController: UITableViewController {
     private func setupTabBarItem() {
         title = NSLocalizedString("Settings", comment: "")
         tabBarItem = UITabBarItem(title: NSLocalizedString("Settings", comment: ""),
-                                  image: UIImage(named: "Settings"),
-                                  selectedImage: UIImage(named: "Settings"))
+                                  image: UIImage(systemName: "gear"),
+                                  selectedImage: UIImage(systemName: "gear"))
         tabBarItem.accessibilityIdentifier = VLCAccessibilityIdentifier.settings
     }
 
@@ -267,7 +267,7 @@ class SettingsController: UITableViewController {
     }
 
     private func settingsMenuActions(title: String, preferenceKey: String) -> [UIMenuElement] {
-        if preferenceKey == kVLCAutomaticallyPlayNextItem {
+        if preferenceKey == kVLCPlayNextItemMode {
             return playNextItemActions()
         }
 
@@ -288,8 +288,8 @@ class SettingsController: UITableViewController {
     }
 
     private func playNextItemActions() -> [UIMenuElement] {
-        let current = PlaybackOptions.PlayNextItem.current
-        return PlaybackOptions.PlayNextItem.allCases.map { option in
+        let current = VLCPlayNextItemMode.current
+        return VLCPlayNextItemMode.allCases.map { option in
             UIAction(title: option.title, state: option == current ? .on : .off) { _ in
                 option.select()
 #if os(iOS)
