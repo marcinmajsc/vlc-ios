@@ -1243,12 +1243,13 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
                 /* attach delegate */
                 self->_mediaPlayer.media.delegate = self;
 
-                /* on-the-fly values through hidden API */
                 NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+                self->_mediaPlayer.currentSubTitleFontScale = [defaults floatForKey:kVLCSettingSubtitlesFontSize];
+
+                /* on-the-fly values through hidden API */
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wundeclared-selector"
                 [self->_mediaPlayer performSelector:@selector(setTextRendererFont:) withObject:[defaults objectForKey:kVLCSettingSubtitlesFont]];
-                [self->_mediaPlayer performSelector:@selector(setTextRendererFontSize:) withObject:[defaults objectForKey:kVLCSettingSubtitlesFontSize]];
                 [self->_mediaPlayer performSelector:@selector(setTextRendererFontColor:) withObject:[defaults objectForKey:kVLCSettingSubtitlesFontColor]];
                 [self->_mediaPlayer performSelector:@selector(setTextRendererFontForceBold:) withObject:[defaults objectForKey:kVLCSettingSubtitlesBoldFont]];
 #pragma clang diagnostic pop
@@ -1478,11 +1479,7 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
         _mediaList = [[VLCMediaList alloc] init];
     if (_shuffleMode && _mediaList.count == 0)
         _shuffledList = nil;
-    if (_shuffleMode && !_shuffledList) {
-        [self shuffleMediaList];
-        _currentIndex = 0;
-        [self rebuildShuffledListIfNeeded];
-    }
+    [self rebuildShuffledListIfEmpty];
 
     [_mediaList lock];
     NSUInteger index = [_mediaList addMedia:media];
@@ -1501,6 +1498,16 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     if ([self.delegate respondsToSelector:@selector(reloadPlayQueue)])
         [self.delegate reloadPlayQueue];
     return index;
+}
+
+- (void)rebuildShuffledListIfEmpty
+{
+    if (!_shuffleMode || _shuffledList.count > 0)
+        return;
+
+    [self shuffleMediaList];
+    _currentIndex = 0;
+    [self rebuildShuffledListIfNeeded];
 }
 
 - (NSString *)queueTitleForMedia:(VLCMedia *)media libraryMedia:(VLCMLMedia *)libraryMedia libraryTitle:(NSString *)libraryTitle
